@@ -5,8 +5,9 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{multirow}
 \usepackage{booktabs}
+\usepackage{xcolor}
 \usepackage{xr-hyper}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \externaldocument[M-]{manuscript}
 \makeatletter
 \AtBeginDocument{\@for\x:={tab:policy_menu,thm:reduction,fig:parametric,sec:baselines_def}\do{%
@@ -19,13 +20,15 @@
 % Notation macros: one definition per compound symbol.
 \newcommand{\Rsys}{R_{\mathrm{sys}}}\newcommand{\Rtarget}{R_{\mathrm{target}}}
 \newcommand{\kag}{k^{\alpha}(\gamma)}\newcommand{\WS}{\tilde{W}_S}\newcommand{\Zsuf}{Z^{\mathrm{suf}}}
-\newcommand{\new}[1]{#1}
+\newif\ifmarked
+\newcommand{\rev}[1]{\ifmarked\textcolor{blue}{#1}\else#1\fi}
+\pdfstringdefDisableCommands{\def\rev#1{#1}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\theequation}{S.\arabic{equation}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \title{Supplementary Material\\[4pt]
-\large Reliability Optimization of Weighted $k$-out-of-$n$:G Systems under Dual Fuzziness}
+\large Reliability optimization of weighted $k$-out-of-$n$:G systems under dual fuzziness}
 \author{\ifdefined\anonbuild\else Kadir Sar\i kaya\fi}
 \date{}
 \begin{document}
@@ -113,7 +116,7 @@ We trace Algorithm~\ref*{M-alg:exact_solver} of the main article on the three co
 
 \textbf{Incumbent seed.} The greedy design starts from the largest unit of every subsystem, $[2,1,1]$, whose accepted subsets are those with at least two units, so that $\Rsys^{0.5,0}([2,1,1])=0.9784$. Replacing option~2 by the cheaper option~1 keeps the target met, $\Rsys^{0.5,0}([1,1,1])=0.974$ (Step~4 above), and no further substitution lowers the cost. Phase~1 therefore starts with the incumbent $Z^*=40$.
 
-\textbf{Phase 1: cost certification.} Options are explored in ascending cost order, so the search first branches on option~1 of subsystem~1: $Z_{\mathrm{next}}=10$ and $q_{\mathrm{next}}=9.0-4.56=4.44$. The cost bound gives $Z_{\mathrm{next}}+\Zsuf_1(4.44)=40$, which equals the incumbent and therefore does not prune: by Theorem~\ref*{M-thm:bb_bounds}(ii) only a strictly larger bound prunes, since an equal-cost completion may still win at the secondary level. The capacity bound $4.56+9.5=14.06\ge 9.0$ and the optimistic reliability bound of Theorem~\ref*{M-thm:rel_bound}, here $0.974\ge 0.90$, do not prune either. The two single-option subsystems follow, and the leaf $[1,1,1]$ meets the target, so $Z^*=\min(40,40)=40$. The search then returns to option~2 of subsystem~1: $Z_{\mathrm{next}}=20$, $q_{\mathrm{next}}=9.0-5.225=3.775$, and $20+\Zsuf_1(3.775)=50>40$. Theorem~\ref*{M-thm:bb_bounds}(ii) prunes the subtree before its distribution is convolved, although its only design, $[2,1,1]$, is the more reliable one. Phase~1 ends with the certified minimum cost $Z^*=40$.
+\textbf{Phase 1: cost certification.} Options are explored in ascending cost order, so the search first branches on option~1 of subsystem~1: $Z_{\mathrm{next}}=10$ and $q_{\mathrm{next}}=9.0-4.56=4.44$. The cost bound gives $Z_{\mathrm{next}}+\Zsuf_1(4.44)=40$, which equals the incumbent and therefore does not prune: by Theorem~\ref*{M-thm:bb_bounds}(ii) \rev{the shared pruning kernel tests strict $>$ (required in Phase~2 so an equal-cost completion can still win at the secondary level)}. The capacity bound $4.56+9.5=14.06\ge 9.0$ and the optimistic reliability bound of Theorem~\ref*{M-thm:rel_bound}, here $0.974\ge 0.90$, do not prune either. The two single-option subsystems follow, and the leaf $[1,1,1]$ meets the target, so $Z^*=\min(40,40)=40$. The search then returns to option~2 of subsystem~1: $Z_{\mathrm{next}}=20$, $q_{\mathrm{next}}=9.0-5.225=3.775$, and $20+\Zsuf_1(3.775)=50>40$. Theorem~\ref*{M-thm:bb_bounds}(ii) prunes the subtree before its distribution is convolved, although its only design, $[2,1,1]$, is the more reliable one. Phase~1 ends with the certified minimum cost $Z^*=40$.
 
 \textbf{Phase 2: iso-cost reliability maximization.} With $Z^*=40$ fixed, the traversal is repeated with the same tests. The only leaf of cost $40$ is $[1,1,1]$, so $\mathbf{x}^*=[1,1,1]$ and $R^*=0.974$, and option~2 of subsystem~1 is pruned again by the cost bound.
 
@@ -131,28 +134,31 @@ We trace Algorithm~\ref*{M-alg:exact_solver} of the main article on the three co
 \item \texttt{run\_scaling\_campaign\_v4.py}: the synthetic scaling family under C++ and Theorem~\ref*{M-thm:reduction} reduction, with the reduced-versus-unreduced agreement verification.
 \item \texttt{ablation\_v5.py}: isolates the algorithmic dimensional reduction from compilation and budget increases at $n=14$, computing iso-budget scaling frontiers.
 \item \texttt{run\_baseline\_matched\_v6.py}: the budget-matched genetic-algorithm comparison under both protocols.
-\item \new{\texttt{run\_uncertainty\_baseline\_v6.py}: the oracle-substitution experiment against Liu's uncertainty theory, including the reproduction of the published worked example and the numerical admissibility check of the substituted bound.}
+\item \texttt{run\_uncertainty\_baseline\_v6.py}: the oracle-substitution experiment against Liu's uncertainty theory, including the reproduction of the published worked example and the numerical admissibility check of the substituted bound.
 \item \texttt{verify\_pharma\_oracle.py}: independent oracle verification on the 10-subsystem pharmaceutical plant benchmark.
 \item \texttt{verify\_fyffe\_dp.py}: independent dynamic programming verification of the adapted Fyffe benchmark solutions.
 \item \texttt{verify\_fyffe\_original.py}: reproduces the original published Fyffe et al. (1968) Table~III optimum under their exact series-parallel model.
 \item \texttt{verify\_fyffe\_provenance\_v6.py}: the three provenance claims for the Fyffe benchmark: entry-by-entry agreement of the archived Table~I with the published scan, reproduction of the Table~III optimum under the source's own series-redundancy model, and the verbatim/synthetic breakdown of the adapted catalog. Writes \texttt{results/generated/fyffe\_provenance\_v6.json}.
 \item \texttt{generate\_benchmark\_tables\_v6.py}: the two benchmark result tables, rebuilt from the current solver with the necessity and possibility reliabilities of each prescribed design.
 \item \texttt{run\_audits\_v6.py}: the verification checks (ii)--(ix) below: the closed-form grid comparison, the chance-constraint correspondence sweep, the exact-rational factorization check, the credibility audit under symmetric and asymmetric spreads, and the leaf/node accounting. Writes a single artifact, \texttt{results/generated/audits\_v6.json}, recording the sampling domain, seed and outcome of each check.
-\item \new{\texttt{generate\_figures\_v6.py}: Figure~\ref{fig:insight_policy} and the other figures of Sections~\ref{sec:supp_fyffe} and~\ref{sec:supp_rts}, drawn from the artifacts, \texttt{benchmark\_power\_rts.json} and \texttt{benchmark\_tables\_v6.json}.}
-\item \new{\texttt{plot\_parametric\_partition\_v7.py}: the complete parametric solution of the IEEE RTS-79 fleet over the policy square; it checks that the closed-form boundaries of Corollary~\ref*{M-cor:partition} lie on the level sets $\kappa = T$ and that every cell of the $30$-cell grid falls in a region whose design and cost match the certified optimum of that cell.}
-\item \new{\texttt{run\_power\_rts\_campaign\_v7.py}: the $30$-cell exact optimization campaign on the IEEE RTS-79 power generation fleet case study. Writes \texttt{results/generated/benchmark\_power\_rts.json} and \texttt{results/generated/table\_power\_rts.tex}.}
+\item \texttt{generate\_figures\_v6.py}: Figure~\ref{fig:insight_policy} and the other figures of Sections~\ref{sec:supp_fyffe} and~\ref{sec:supp_rts}, drawn from the artifacts, \texttt{benchmark\_power\_rts.json} and \texttt{benchmark\_tables\_v6.json}.
+\item \texttt{plot\_parametric\_partition\_v7.py}: the complete parametric solution of the IEEE RTS-79 fleet over the policy square; it checks that the closed-form boundaries of Corollary~\ref*{M-cor:partition} lie on the level sets $\kappa = T$ and that every cell of the $30$-cell grid falls in a region whose design and cost match the certified optimum of that cell.
+\item \texttt{run\_power\_rts\_campaign\_v7.py}: the $30$-cell exact optimization campaign on the IEEE RTS-79 power generation fleet case study. Writes \texttt{results/generated/benchmark\_power\_rts.json} and \texttt{results/generated/table\_power\_rts.tex}.
 \item \texttt{run\_power\_rts\_unit\_specific\_v7.py}: the unit-specific capacity-spread experiment on the IEEE RTS-79 fleet: all $30$ policy cells solved by the unreduced exact search (time limit $600$\,s per cell), the $2\times2$ decomposition of each changed cell into thermal and hydro effects, and the hydro and thermal spread sweeps. Writes \texttt{results/generated/rts\_unit\_specific\_v7.json} and the corresponding table. The $30$ unit-specific solves take $1{,}363$~s of solver time in total, the slowest $234$~s; the decomposition and sweep runs are not timed.
-\item \new{\texttt{verify\_unit\_specific\_bruteforce\_v8.py}: an independent check of the unit-specific experiment: exhaustive enumeration of all $3^{10}$ fleets in exact rational arithmetic, sharing no code with the compiled search, for the common-spread optimum at $(0.3,0.7)$, the unit-specific optima at $(0,0)$, $(0.3,0)$ and $(0.3,0.7)$, and the \$171\,M fleet selected under perturbed spreads, which it also confirms to be the crisp optimum of no integer threshold. Writes \texttt{results/generated/unit\_specific\_bruteforce\_v8.json}.}
-\item \new{\texttt{crisp\_vs\_fuzzy\_v8.py}: the crisp and dual-fuzzy reliability of the seven RTS-79 designs of the parametric solution, with capacities only, demand only and both sides fuzzified, in the necessity cell and the optimistic boundary cell $(0,1)$ (exact rational enumeration). Writes \texttt{results/generated/crisp\_vs\_fuzzy\_v8.json} and \texttt{manuscript/table\_crisp\_vs\_fuzzy.tex}.}
-\item \new{\texttt{policy\_menu\_v8.py}: the design menu of the IEEE RTS-79 parametric solution (cost, necessity and possibility reliabilities and area share of each of the seven designs), the budget inversion and the $\gamma$ intervals of Corollary~\ref*{M-cor:partition} reported in Sections~\ref*{M-sec:parametric} and~\ref*{M-sec:managerial} of the main article. Writes \texttt{results/generated/policy\_menu\_v8.json} and \texttt{manuscript/table\_policy\_menu.tex}.}
-\item \new{\texttt{run\_delta\_sensitivity\_v7.py}: continuous sensitivity analysis over capacity spread $\delta \in [0.02, 0.20]$ and asymmetric seasonal thermal derating regimes on the IEEE RTS-79 fleet. Writes \texttt{results/generated/delta\_sensitivity\_v7.json} and generates \texttt{figures/fig\_delta\_sensitivity.pdf}.}
-\item \new{\texttt{rts\_true\_frontier\_v9.py} and \texttt{plot\_true\_frontier\_v9.py}: exhaustive enumeration of all $3^{10} = 59{,}049$ candidate RTS-79 fleet designs (double precision) to construct the cost--necessity frontier (total cost $Z$ against $R_N$) with and without the crisp adequacy constraint $R_{\mathrm{modal}} \ge 0.95$, the crisp adequacy of the menu designs, the adequacy-constrained frontier of Table~\ref{tab:adequate_frontier} (\texttt{manuscript/table\_adequate\_frontier.tex}) and Figure~\ref*{M-fig:true_pareto_frontier}. Writes \texttt{results/generated/rts\_true\_frontier\_v9.json} and generates \texttt{figures/fig\_true\_pareto\_frontier.pdf}.}
+\item \texttt{verify\_unit\_specific\_bruteforce\_v8.py}: an independent check of the unit-specific experiment: exhaustive enumeration of all $3^{10}$ fleets in exact rational arithmetic, sharing no code with the compiled search, for the common-spread optimum at $(0.3,0.7)$, the unit-specific optima at $(0,0)$, $(0.3,0)$ and $(0.3,0.7)$, and the \$171\,M fleet selected under perturbed spreads, which it also confirms to be the crisp optimum of no integer threshold. Writes \texttt{results/generated/unit\_specific\_bruteforce\_v8.json}.
+\item \texttt{crisp\_vs\_fuzzy\_v8.py}: the crisp and dual-fuzzy reliability of the seven RTS-79 designs of the parametric solution, with capacities only, demand only and both sides fuzzified, in the necessity cell and the optimistic boundary cell $(0,1)$ (exact rational enumeration). Writes \texttt{results/generated/crisp\_vs\_fuzzy\_v8.json} and \texttt{manuscript/table\_crisp\_vs\_fuzzy.tex}.
+\item \texttt{policy\_menu\_v8.py}: the design menu of the IEEE RTS-79 parametric solution (cost, necessity and possibility reliabilities and area share of each of the seven designs), the budget inversion and the $\gamma$ intervals of Corollary~\ref*{M-cor:partition} reported in Sections~\ref*{M-sec:parametric}, \ref*{M-sec:posture} and~\ref*{M-sec:managerial} of the main article. Writes \texttt{results/generated/policy\_menu\_v8.json} and \texttt{manuscript/table\_policy\_menu.tex}.
+\item \texttt{run\_delta\_sensitivity\_v7.py}: continuous sensitivity analysis over capacity spread $\delta \in [0.02, 0.20]$ and asymmetric seasonal thermal derating regimes on the IEEE RTS-79 fleet. Writes \texttt{results/generated/delta\_sensitivity\_v7.json} and generates \texttt{figures/fig\_delta\_sensitivity.pdf}.
+\item \texttt{rts\_true\_frontier\_v9.py} and \texttt{plot\_true\_frontier\_v9.py}: exhaustive enumeration of all $3^{10} = 59{,}049$ candidate RTS-79 fleet designs (double precision) to construct the cost--necessity frontier (total cost $Z$ against $R_N$) with and without the crisp adequacy constraint $R_{\mathrm{modal}} \ge 0.95$, the crisp adequacy of the menu designs, the adequacy-constrained frontier of Table~\ref{tab:adequate_frontier} (\texttt{manuscript/table\_adequate\_frontier.tex}) and Figure~\ref*{M-fig:true_pareto_frontier}. Writes \texttt{results/generated/rts\_true\_frontier\_v9.json} and generates \texttt{figures/fig\_true\_pareto\_frontier.pdf}.
 \item \texttt{replication\_table\_v10.py}: the replication table of Section~\ref{sec:supp_replication} (case study and the two literature-derived instances), read from the archived grid and parametric artifacts; it checks that every grid optimum belongs to the parametric library. On the region of the policy square whose optimum is at no grid cell it reports the share on which the design of the nearest grid cell does not meet the reliability target, the largest cost excess of the cheapest grid design that does, and the area on which no grid design meets it. Each region $\{\lceil\kappa(\alpha,\gamma)\rceil = T\}$ is, at fixed $\alpha<1$, the interval of $\gamma$ between the boundaries of Corollary~\ref*{M-cor:partition} for $T$ and $T-1$, so its area is a one-dimensional integral in $\alpha$ (midpoint rule, $2\times10^5$ nodes); whether a design meets the target at $T$ is checked with its crisp reliability. Writes \texttt{results/generated/replication\_v10.json} and \texttt{manuscript/table\_replication.tex}.
-\item \new{\texttt{rts\_rtarget\_sensitivity\_v9.py}: optimal fleet for $\Rtarget \in \{0.90, 0.91, \dots, 0.99\}$ at the effective thresholds $T = 148$, $180$ and $220$~MW, with the capacity left after the loss of the largest unit. Writes \texttt{results/generated/rts\_rtarget\_sensitivity\_v9.json} and \texttt{manuscript/table\_rts\_rtarget\_sensitivity.tex}.}
-\item \new{\texttt{rts\_unit\_specific\_matched\_v9.py}: 30-cell exact rational brute-force optimization comparing common 10\% spread, unit-specific RTS-79 spreads, and a matched common-spread control ($(\delta_l,\delta_r) = (0.06, 0.02)$ for all unit classes), compared with the unit-specific spreads. Writes \texttt{results/generated/rts\_unit\_specific\_matched\_v9.json}.}
+\item \texttt{rts\_rtarget\_sensitivity\_v9.py}: optimal fleet for $\Rtarget \in \{0.90, 0.91, \dots, 0.99\}$ at the effective thresholds $T = 148$, $180$ and $220$~MW, with the capacity left after the loss of the largest unit. Writes \texttt{results/generated/rts\_rtarget\_sensitivity\_v9.json} and \texttt{manuscript/table\_rts\_rtarget\_sensitivity.tex}.
+\item \texttt{rts\_unit\_specific\_matched\_v9.py}: 30-cell exact rational brute-force optimization comparing common 10\% spread, unit-specific RTS-79 spreads, and a matched common-spread control ($(\delta_l,\delta_r) = (0.06, 0.02)$ for all unit classes), compared with the unit-specific spreads. Writes \texttt{results/generated/rts\_unit\_specific\_matched\_v9.json}.
 \item \texttt{baselines\_v11.py}: the model baselines of Sections~\ref*{M-sec:baselines_def} and~\ref*{M-sec:baselines_res} of the main article and of Section~\ref{sec:supp_baselines}. For the crisp model and the two one-sided models it reads the baseline design at its own effective threshold from the archived parametric library and evaluates it at the threshold of the dual-fuzzy model; the joint regions $\{\lceil\kappa_{\mathrm{dual}}\rceil = t,\ \lceil\kappa_{\mathrm{baseline}}\rceil = s\}$ are unions of $\gamma$-intervals with closed-form ends at fixed $\alpha$ and are integrated in $\alpha$ by the midpoint rule ($2\times10^4$ nodes; the areas sum to one within $10^{-9}$). For the probabilistic counterpart it computes the distribution $\Pr\{\hat{T}=T\}$ of the random effective threshold $\hat{T}=\lceil D/\Theta\rceil$ by adaptive quadrature, enumerates all $3^{10}$ designs of the RTS-79 and Pharmaceutical catalogs with exact capped convolutions, checks that the enumeration reproduces the parametric optimum at every integer threshold, and evaluates the selected design over the square. Writes \texttt{results/generated/baselines\_v11.json}, \texttt{manuscript/table\_baselines.tex} and \texttt{manuscript/table\_baselines\_supp.tex}.
 \item \texttt{supp\_trace\_v11.py}: the optimization trace of Section~\ref{sec:supp_trace}, an independent transcription of Algorithm~\ref*{M-alg:exact_solver} of the main article in exact rational arithmetic for the worked example. Writes \texttt{results/generated/supp\_trace\_v11.json}.
 \item \texttt{nesting\_rts\_example\_v11.py}: Table~\ref{tab:supp_nesting_rts} (Section~\ref{sec:supp_rts_nesting}); it maps the readings of Table~\ref*{M-tab:nesting} of the main article to their cells, computes the thresholds in exact rational arithmetic and reads the designs from the archived parametric solution of the fleet. Writes \texttt{results/generated/nesting\_rts\_example\_v11.json}.
+\item \rev{\texttt{rts\_envelope\_bracketing\_v14.py}: evaluates the global and cell-wise multiplier envelopes of Proposition~\ref*{M-prop:envelope} across all $30$ policy cells of the unit-specific RTS-79 experiment, runs Phase~2 iso-cost tie-breaking in the $23$ cost-certified cells, and verifies exact agreement with the archived unreduced optima in \texttt{rts\_unit\_specific\_v7.json}. Writes \texttt{results/generated/rts\_envelope\_bracketing\_v14.json} and \texttt{manuscript/table\_rts\_envelope\_v14.tex}.}
+\item \rev{\texttt{rts\_membership\_for\_sensitivity\_v14.py}: evaluates the five fixed-support membership shapes (TFN, trapezoidal with $\pm3\%$ and $\pm5\%$ cores, and nonlinear power cuts with $q=0.5$ and $q=2.0$) and the four forced-outage-rate multipliers ($\mathrm{FOR}\times\{0.5, 1.0, 1.5, 2.0\}$) on the IEEE RTS-79 fleet, cross-checking the vectorized capped-capacity dynamic program against the compiled exact solver on four thresholds per FOR level. Writes \texttt{results/generated/rts\_membership\_for\_sensitivity\_v14.json} and \texttt{manuscript/table\_rts\_mf\_for\_v14.tex}.}
+\item \rev{\texttt{rts\_cost\_sensitivity\_v14.py}: re-solves the complete parametric library and decision-level baselines on the IEEE RTS-79 fleet under the EIA (January 2024, Table~1-2) overnight capital-cost regime C1 (cross-checked against the compiled exact solver) and across $1{,}000$ independent $\pm20\%$ class-level cost perturbations (regime C2, seed~$42$). Writes \texttt{results/generated/rts\_cost\_sensitivity\_v14.json}, \texttt{manuscript/table\_rts\_cost\_v14.tex} and \texttt{manuscript/table\_rts\_cost\_c1\_menu\_v14.tex}.}
 \end{enumerate}
 
 
@@ -214,7 +220,7 @@ credibility constraint never disagreed; over $50{,}330$ draws with asymmetric ca
 disagreed $1{,}390$ times. One witness: at $\delta_l = 0.05$, $\delta_r = 0.4$, $\alpha = 0$ and modal
 capacity $40.61$ against the symmetric threshold $\tilde{k} = (42.81,\,46.40,\,49.98)$, the central
 Hurwicz column accepts the subset while its credibility is only $0.354$.
-(vi) The uncertain-measure oracle of \citet{WeiShiZhang2025a} is audited against the published worked example, reproducing the step-wise sums and $RM=0.60$, and the root bound on the Pharmaceutical benchmark is recorded as $0.8488$, confirming categorical infeasibility at the root node.
+(vi) The uncertain-measure oracle of \citet{WeiShiZhang2025a} is audited against the published worked example, \rev{auditing the component-wise partial sums and reproducing $RM=0.60$ (Section~\ref{sec:supp_oracle})}, and the root bound on the Pharmaceutical benchmark is recorded as $0.8488$, confirming categorical infeasibility at the root node.
 (vii) The optimistic reliability upper bound of Theorem~\ref*{M-thm:rel_bound} is audited over $20{,}000$ random prefix--completion pairs drawn across both benchmark catalogs, confirming zero violations with tightest observed slack bounded by machine precision.
 (viii) The Arm-U uncertain-measure bound admissibility is audited over $20{,}000$ random prefix--completion pairs, confirming zero violations ($\text{slack} \ge 0$).
 (ix) Exhaustive evaluation of all $3^{10} = 59{,}049$ candidate designs under Arm-U confirms that the global maximum attainable uncertain measure is $0.848837$, verifying that no design achieves the contractual target of $0.85$.
@@ -231,7 +237,7 @@ under Python~3.12.5 with NumPy~2.1.1 and Matplotlib~3.9.2. The scaling family, t
 ablation and the genetic-algorithm comparison were run on a Linux host (kernel 6.18, Intel Xeon
 2.10\,GHz, 8\,GB RAM) under Python~3.11.15, with the exact recursion compiled by
 \texttt{g++~13.3.0} at \texttt{-O3 -std=c++17}. The interpreted and compiled backends are checked
-against one another on every instance both can solve. \new{The runtimes and node counts reported for the exact solver are those of the compiled backend, except Regime~1 of Table~\ref{tab:ablation}; the uncertain-measure arm of Section~\ref{sec:supp_uncertainty_baseline} and the genetic algorithm are interpreted. Both backends compute capacities in exact rational arithmetic, scaled to integers, and compare reliabilities with the tolerance $\epsilon = 10^{-12}$.} Because the genetic algorithm is interpreted
+against one another on every instance both can solve. The runtimes and node counts reported for the exact solver are those of the compiled backend, except Regime~1 of Table~\ref{tab:ablation}; the uncertain-measure arm of Section~\ref{sec:supp_uncertainty_baseline} and the genetic algorithm are interpreted. Both backends compute capacities in exact rational arithmetic, scaled to integers, and compare reliabilities with the tolerance $\epsilon = 10^{-12}$. Because the genetic algorithm is interpreted
 while the exact solver is compiled, wall-clock matching in Protocol~A favors the exact solver; this is
 the reason Protocol~B reports an evaluation budget alongside it. No GPU acceleration is used and the
 solver is CPU-bound.
@@ -244,34 +250,39 @@ published with the original method before being used, and the record is given he
 
 \subsection{Reproduction of the published worked example}
 
-The published example has ten components with a crisp threshold $k=24$, state measures
-$v=(0.5,0.6,0.7,0.5,0.9,0.9,0.8,0.9,0.7,0.8)$ and linear uncertain weights
-$\mathcal{L}(1,2.2),\dots,\mathcal{L}(3,4.6)$. The source reports the reliability measure as
-$RM=0.6$ by its traverse scheme at step $0.1$ and as $0.5977$ by bisection; our implementation returns
-$RM=0.6$ by both schemes.
+\rev{The published example (Example~2, Tables~3 and~4 of \citealt{WeiShiZhang2025a}) has ten components with a crisp threshold $k=24$, state measures $v=(0.5,0.6,0.7,0.5,0.9,0.9,0.8,0.9,0.7,0.8)$ and linear uncertain weights $\Phi_i \sim \mathcal{L}(a_i,b_i)$ listed in Table~\ref{tab:supp_oracle_sums}, for which $\Phi_i^{-1}(1-\nu) = a_i + (1-\nu)(b_i-a_i)$. Component $i$ is counted at confidence level $\nu$ when $\mathbf{1}_i(\nu) = \mathbf{1}\{\nu \le v_i\} = 1$, the orientation stated in the multi-state companion paper of \citet{WeiShiZhang2025b} and the only one consistent with the reported result. The source reports the reliability measure as $RM=0.6$ by its traverse scheme at step $0.1$ and as $0.5977$ by bisection; our implementation returns $RM=0.6$ under tolerance $10^{-9}$ and $0.6$ by the traverse scheme.}
 
 \begin{table}[htbp]
+\ifmarked\color{blue}\fi
 \centering
-\caption{Partial sums $\sum_i \Phi_i^{-1}(1-\nu)\,\mathbb{1}_i(\nu)$ of the published example.}
+\caption{\rev{Component-wise inverse weights $\Phi_i^{-1}(1-\nu) = a_i + (1-\nu)(b_i-a_i)$ and active partial sums $\sum_i \Phi_i^{-1}(1-\nu)\,\mathbf{1}_i(\nu)$ for Example~2 of \citet{WeiShiZhang2025a}. Bold entries denote active components ($\nu \le v_i$) included in the partial sum at that $\nu$.}}
 \label{tab:supp_oracle_sums}
-\begin{tabular}{lrrrr}
+\small
+\begin{tabular}{clccccc}
 \toprule
-$\nu$ & $0.9$ & $0.8$ & $0.7$ & $0.6$\\
+Component $i$ & $\mathcal{L}(a_i, b_i)$ & $v_i$ & $\nu = 0.9$ & $\nu = 0.8$ & $\nu = 0.7$ & $\nu = 0.6$\\
 \midrule
-Published & $8.30$ & $15.40$ & $21.64$ & $24.72$\\
-Computed here & $8.30$ & $15.12$ & $21.22$ & $24.16$\\
+1 & $\mathcal{L}(1.0, 2.2)$ & $0.5$ & $1.12$ & $1.24$ & $1.36$ & $1.48$\\
+2 & $\mathcal{L}(2.0, 2.5)$ & $0.6$ & $2.05$ & $2.10$ & $2.15$ & $\mathbf{2.20}$\\
+3 & $\mathcal{L}(2.0, 2.8)$ & $0.7$ & $2.08$ & $2.16$ & $\mathbf{2.24}$ & $\mathbf{2.32}$\\
+4 & $\mathcal{L}(2.0, 3.0)$ & $0.5$ & $2.10$ & $2.20$ & $2.30$ & $2.40$\\
+5 & $\mathcal{L}(2.0, 3.4)$ & $0.9$ & $\mathbf{2.14}$ & $\mathbf{2.28}$ & $\mathbf{2.42}$ & $\mathbf{2.56}$\\
+6 & $\mathcal{L}(3.0, 3.6)$ & $0.9$ & $\mathbf{3.06}$ & $\mathbf{3.12}$ & $\mathbf{3.18}$ & $\mathbf{3.24}$\\
+7 & $\mathcal{L}(3.0, 4.0)$ & $0.8$ & $3.10$ & $\mathbf{3.20}$ & $\mathbf{3.30}$ & $\mathbf{3.40}$\\
+8 & $\mathcal{L}(3.0, 4.0)$ & $0.9$ & $\mathbf{3.10}$ & $\mathbf{3.20}$ & $\mathbf{3.30}$ & $\mathbf{3.40}$\\
+9 & $\mathcal{L}(3.0, 4.0)$ & $0.7$ & $3.10$ & $3.20$ & $\mathbf{3.30}$ & $\mathbf{3.40}$\\
+10 & $\mathcal{L}(3.0, 4.6)$ & $0.8$ & $3.16$ & $\mathbf{3.32}$ & $\mathbf{3.48}$ & $\mathbf{3.64}$\\
+\midrule
+\multicolumn{3}{l}{Computed active sum} & $8.30$ & $15.12$ & $21.22$ & $24.16$\\
+\multicolumn{3}{l}{Published partial sum} & $8.30$ & $15.40$ & $21.64$ & $24.72$\\
+\multicolumn{3}{l}{Difference (published $-$ computed)} & $0.00$ & $+0.28$ & $+0.42$ & $+0.56$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:supp_oracle_sums} compares the partial sums. The value at $\nu=0.9$ agrees exactly. The remaining three differ, and the discrepancy is not an
-artifact of our reading of the method: exhaustive enumeration of all $2^{10}$ subsets of the published
-component table shows that \emph{no} subset of those weights produces the published figures at
-$\nu=0.7$ or $\nu=0.6$ under any evaluation level. We therefore treat those three intermediate values
-as arithmetic slips in the source. The quantity that the method reports, $RM=0.6$, is reproduced, and
-the orientation of the step function used here (component $i$ is counted when $\nu \le v_i$) is
-the one stated in the multi-state companion paper (\emph{Symmetry} 17:912) and the only one consistent
-with the published result.
+\rev{Table~\ref{tab:supp_oracle_sums} reconciles both differences between our exact rational audit and the figures printed in the source. First, at $\nu=0.9$ (active set $\{5,6,8\}$) the computed sum matches $8.30$ identically, whereas at $\nu \in \{0.8, 0.7, 0.6\}$ the published partial sums exceed the exact sums of the tabulated parameters by $0.28$, $0.42$ and $0.56$, which equals $1.4(1-\nu)$ at all three levels. Exhaustive enumeration of all $2^{10}$ component subsets at the prescribed evaluation level $1-\nu$ confirms that no subset of the tabulated weights produces $21.64$ at $1-\nu=0.3$ or $24.72$ at $1-\nu=0.4$. Because components~$7$ and~$10$ enter the active set at $\nu=0.8$ ($v_7 = v_{10} = 0.8$), increasing a single upper endpoint by $1.4$ (either $b_7$ from $4.0$ to $5.4$ or $b_{10}$ from $4.6$ to $6.0$) reproduces all four published partial sums ($8.30$, $15.40$, $21.64$, $24.72$) identically. Under either parameter set, component~$2$ ($v_2=0.6$) drops out for $\nu > 0.6$, so the active sum drops across $k=24$ from $24.16$ (or $24.72$) at $\nu=0.6$ to a right-hand limit of $21.96$ (or $22.52$) as $\nu \downarrow 0.6$; the exact supremum is therefore $RM = 0.6$ in both cases.}
+
+\rev{Second, because the active sum has a step discontinuity across $k=24$ at $\nu=0.6$, bisection on $[0,1]$ brackets $0.6$ without landing on it. Under a bracket-width stopping tolerance of $10^{-2}$, the seventh halving narrows the interval to $[19/32,\, 77/128] = [0.59375,\, 0.6015625]$ (width $1/128 \approx 0.0078 < 0.01$), whose midpoint is $153/256 = 0.59765625$, or $0.5977$ to four decimal places. With our stopping tolerance of $10^{-9}$, bisection converges to $0.6000$, agreeing with the exact jump point.}
 
 \subsection{Admissibility of the substituted bound}
 
@@ -317,7 +328,7 @@ Table~\ref{tab:pharma_stats} documents the minimum-cost certified designs across
 
 \subsection{Oracle Substitution: Possibility Theory vs.\ Liu's Uncertainty Theory} \label{sec:supp_uncertainty_baseline}
 
-The comparison between Possibility Theory and Liu's Uncertainty Theory is evaluated empirically by holding the decision problem fixed and changing only the object that grades a design.
+The comparison between Possibility Theory and Liu's Uncertainty Theory \rev{\citep{Liu2015}} is evaluated empirically by holding the decision problem fixed and changing only the object that grades a design.
 
 \textbf{Setup.} The catalogs, the cost objective, the confidence requirement and the lexicographic rule are identical in both arms. Arm~P evaluates a design with the reliability of the Hurwicz rule (Section~\ref*{M-sec:theory} of the main article); Arm~U evaluates it with the uncertain measure of \citet{WeiShiZhang2025a}, whose Theorem~4 reduces the reliability of a weighted $k$-out-of-$n$ system to the root of a one-dimensional monotone condition. Each option's reliability is read as the uncertain measure of its component state, and each capacity TFN $(w(1-\delta_l),\,w,\,w(1+\delta_r))$ is carried over as the zigzag uncertain variable on the same three parameters, the natural image of a triangular fuzzy number in that calculus. Both arms are solved to certified optimality by a lexicographic branch and bound, so a difference in outcome is attributable to the calculus rather than to the search. For Arm~U the admissible bound is established by substituting, for each unassigned subsystem, the largest state measure and the largest capacity in its catalog.
 
@@ -379,7 +390,28 @@ Each of the fourteen subsystems carries three non-null options. Thirty-one of th
 verbatim rows of Table~I of \citet{Fyffe1968}: for every unit the first two options are its published
 alternatives 1 and 2, and for units 5, 7 and 12 the third option is the published alternative 3 as
 well. The remaining eleven third options are synthetic, constructed to give each subsystem a
-higher-reliability, higher-cost choice. The published alternative 4, where it exists, is not used.
+higher-reliability, higher-cost choice. The published alternative 4, where it exists, is not used. \rev{Table~\ref{tab:supp_fyffe_parameters} summarizes the benchmark parameters; the complete discrete catalog is archived in the public repository.}
+
+\begin{table}[htbp]
+\ifmarked\color{blue}\fi
+\centering
+\caption{\rev{Parameters of the Fyffe-derived instance. Thirty-one of the $42$ non-null options are verbatim from Table~I of \citet{Fyffe1968}; the remaining eleven third options and the fuzzy threshold are synthetic.}}
+\label{tab:supp_fyffe_parameters}
+\small
+\begin{tabular}{lc}
+\hline
+Parameter & Fyffe (adapted) \\
+\hline
+Subsystems $n$ & 14 \\
+Options per subsystem (incl.\ null) & 4 \\
+Design space & $4^{14} = 268{,}435{,}456$ \\
+Fuzzy threshold $\tilde{k}$ & $(40,\,50,\,60)$ \\
+Reliability target $\Rtarget$ & $0.90$ \\
+Capacity spread $(\delta_l,\delta_r)$ & $(0.1,\,0.1)$ \\
+Options verbatim from source & 31 of 42 non-null options \\
+\hline
+\end{tabular}
+\end{table}
 
 Table~I of \citet{Fyffe1968} was transcribed from the published scan into a machine-readable archive
 and verified entry by entry against it; all fourteen units match. The \emph{original} problem (series
@@ -408,7 +440,7 @@ Exact reproduction here & 119 & 170 & $0.9700$\\
 \subsection{Further results}
 
 \input{table_fyffe.tex}
-Table~\ref{tab:fyffe_stats} reports the certified optimum of every one of the $30$ policy cells; all of them admit a feasible design. \new{The minimum cost ranges from $14$ in the optimistic boundary cell $(0.0, 1.0)$ to $36$ in the necessity cell $(0.0, 0.0)$.}
+Table~\ref{tab:fyffe_stats} reports the certified optimum of every one of the $30$ policy cells; all of them admit a feasible design. The minimum cost ranges from $14$ in the optimistic boundary cell $(0.0, 1.0)$ to $36$ in the necessity cell $(0.0, 0.0)$.
 
 \textbf{Cost and the strength of the guarantee.} Figure~\ref{fig:supp_fyffe_sensitivity} is the Fyffe counterpart of Figure~\ref{fig:sensitivity} and of Figure~\ref{fig:insight_policy}. Under $\gamma=0$ the cost escalates from $23$ at $\alpha=1$ to $36$ at $\alpha=0$; under $\gamma=1$ the same widening lowers it to $14$. All lines meet at $\alpha=1$ and the line $\gamma=0.5$ is flat. Along the optimistic column the crisp baseline at $(1,1)$ costs $23$ and delivers necessity $0.485$, whereas the cell $(0,1)$ costs $14$ and delivers necessity $0.000$; the intermediate cells interpolate monotonically: cost $17$ at necessity $0.04$, $18$ at $0.11$, $20$ at $0.23$, $22$ at $0.38$; the nine units of capital saved are bought at roughly $0.054$ of necessity per unit.
 
@@ -442,7 +474,7 @@ Figure~\ref{fig:sensitivity} plots the certified minimum cost of the RTS-79 flee
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{fig2_cost_sensitivity.pdf}
-\caption{\new{Minimum feasible cost against $\alpha$, one line per $\gamma$, for the IEEE RTS-79 fleet. Every point is the certified optimum of its cell; lines overlap where costs coincide. The Fyffe counterpart is Figure~\ref{fig:supp_fyffe_sensitivity}.}}
+\caption{Minimum feasible cost against $\alpha$, one line per $\gamma$, for the IEEE RTS-79 fleet. Every point is the certified optimum of its cell; lines overlap where costs coincide. The Fyffe counterpart is Figure~\ref{fig:supp_fyffe_sensitivity}.}
 \label{fig:sensitivity}
 \end{figure}
 
@@ -458,7 +490,7 @@ main article. Option~0 is the null option; hydro units are available only at Bay
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{cclccc}
 \hline
-\textbf{Bay} $i$ & \textbf{Option} $j$ & \textbf{Generating Unit Class} & \textbf{Capacity} $w_{i,j}$ (MW) & \textbf{Capital Cost} $c_{i,j}$ (\$M) & \textbf{Availability} $p_{i,j}$\\
+\textbf{Bay} $i$ & \textbf{Option} $j$ & \textbf{Generating Unit Class} & \textbf{Capacity} $w_{i,j}$ (MW) & \textbf{Capital Cost} $c_{i,j}$ \rev{(M\$)} & \textbf{Availability} $p_{i,j}$\\
 \hline
 1--2 & 1 & 12~MW Oil Steam & 12 & 14 & 0.980\\
      & 2 & 20~MW Combustion Turbine & 20 & 18 & 0.900\\
@@ -520,6 +552,10 @@ Under the matched control, exactly 5 of the 7 discrepancies with the baseline co
 \textbf{Sensitivity to the spread values.} Varying the hydro downside ($\delta_l \in \{0, 0.02, 0.05, 0.10\}$, with $\delta_r = 0$) leaves the optimum unchanged in six of the seven cells; at $(0.3, 0.7)$ the cost is \$158\,M for $\delta_l \le 0.02$ and \$180\,M from $0.05$. Varying the assumed thermal spreads (the combustion-turbine downside over $\{0.10, 0.15, 0.20\}$ or the steam downside over $\{0.02, 0.05, 0.08\}$) leaves the optimum unchanged in six cells, including the necessity-side saving at $(0.3, 0.0)$. The exception is again $(0.3, 0.7)$: with a combustion-turbine downside of $0.10$, or a steam downside of $0.02$, the optimum becomes a \$171\,M fleet of one 155~MW coal unit and two 20~MW combustion turbines. Cell $(0.3, 0.7)$ is therefore the least robust result of the table, and the necessity-side saving the most robust.
 
 \textbf{Relation to Theorem~\ref*{M-thm:reduction}.} At the spreads of Table~\ref{tab:rts_unit_specific}, every one of the seven unit-specific optima coincides with the crisp optimum of some integer threshold: it belongs to the library of optima of the $73$ integer thresholds of Section~\ref*{M-sec:parametric} of the main article, which contains only $7$ distinct designs. That coincidence is not general. The \$171\,M fleet that appears at $(0.3, 0.7)$ under the perturbed thermal spreads, and at $(0.5, 0.7)$ in the hydro-only variant, is the crisp optimum of no integer threshold; the exhaustive enumeration confirms both its optimality and its absence from the library. Heterogeneous spreads can therefore select a design that no single effective threshold would. The common-spread model then cannot represent the optimal design, which only the unreduced search finds.
+
+\rev{\textbf{Envelope bracketing.} Applying Proposition~\ref*{M-prop:envelope} to the $30$ policy cells of the unit-specific spread experiment certifies $Z^*_{\mathrm{het}}(\alpha,\gamma)$ directly from the precomputed scalar-threshold library in $22$ cells using the global spread envelope and in $23$ of $30$ cells ($18$ of the $25$ cells with $\alpha < 1$, plus all $5$ trivial $\alpha = 1$ cells) using the tighter cell-wise multiplier envelope $[m_{\min}(\alpha,\gamma),\, m_{\max}(\alpha,\gamma)]$. Solving the $35$ unique scalar envelope thresholds requires $0.16$~s of cumulative compiled-backend solver time ($0.68$~s wall time including subprocess calls). Only the $7$ cells listed in Table~\ref{tab:rts_envelope} retain a strict cost gap and invoke Phase~1 of the unreduced search, accounting for $242.01$~s of the $1{,}362.71$~s archived unreduced compiled-backend solver time; verifying iso-cost Phase~2 across the $23$ certified cells in the interpreted backend adds $268.2$~s ($510.9$~s combined, against $1{,}362.71$~s, with the iso-cost sweep not compiled). In cell $(0.5,0.0)$, the envelope certifies $Z^*_{\mathrm{het}}=\$180$\,M ($T_{\mathrm{low}}=194$~MW gives D5, $T_{\mathrm{high}}=205$~MW gives D6, both costing $\$180$\,M), confirming that equality of the cost bounds certifies cost alone and that the iso-cost Phase~2 sweep over candidate designs of cost $Z^*_{\mathrm{het}}$ ($73$ designs at $\$180$\,M) is required to certify the lexicographically optimal fleet. Across all $23$ cost-certified cells, Phase~2 reproduces the archived unreduced optimum in cost, reliability and design.}
+
+\input{table_rts_envelope_v14.tex}
 
 
 
@@ -627,6 +663,11 @@ regime is solved through Equation~(\ref*{M-eq:kappa}) with the same certificate.
 demand forecast $\tilde{k} = (180(1-\eta), 180, 180(1+\eta))$ from $0.02$ to $0.20$. Under the
 necessity rule the cost rises from \$180\,M to \$256\,M; in the optimistic boundary cell it falls to
 \$127\,M.
+
+\subsection{\rev{EIA (2024) capital-cost design menu}} \label{sec:supp_rts_cost_c1}
+\rev{Section~\ref*{M-sec:robustness} of the main article summarizes the capital-cost sensitivity study under the U.S.\ Energy Information Administration overnight capital-cost regime C1 \citep{EIA2024CapCost} and under $1{,}000$ independent class-level perturbations drawn uniformly on $[0.8, 1.2]$ (regime C2). Table~\ref{tab:rts_cost_c1_menu} lists the complete $11$-fleet parametric design menu for regime C1 across all $73$ integer thresholds ($148$--$220$~MW). Replacing the illustrative C0 costs with EIA 2024 reference-plant overnight costs applied linearly per kW without unit-scale adjustments (aeroderivative combustion turbine $\$1{,}606$/kW, ultra-supercritical coal steam $\$4{,}103$/kW, hydro $\$7{,}073$/kW, and oil-fired steam anchored to C0 per-MW ratios relative to coal) removes the C0 dominance of hydro units: hydro appears only in two narrow transitional regions (M7 and M8, covering $8.2\%$ of the square), whereas the modal fleet M5 ($4\times20$~MW combustion turbines (CT) $+ 2\times76$~MW coal, $\$752.1$\,M, $R_N=0.874$) and necessity fleet M11 ($4\times20$~MW CT $+ 3\times76$~MW coal, $\$1{,}064.0$\,M, $R_N=0.994$) combine combustion turbines and coal steam units. Three menu fleets (M2, M8 and M10, covering $3.5\%$ of the square) are missed by the $30$-cell grid.}
+
+\input{table_rts_cost_c1_menu_v14.tex}
 
 
 \section{Model Baselines: Details} \label{sec:supp_baselines}
@@ -854,6 +895,10 @@ $\gamma$, whose solution is Equation~(\ref*{M-eq:gamma_T}). At $\alpha = 1$ all 
 their modal values, $k_U^1 = k_L^1 = k_2$ and $m(1,\gamma) = 1$, so $\kappa(1,\gamma) = k_2$ for every $\gamma$
 and the denominator vanishes. $\square$
 
+\rev{\textbf{Proof of Proposition~\ref*{M-prop:shape_inv}.} Because the $\alpha$-cuts $[u_L^\alpha, u_U^\alpha]$ and $[k_L^\alpha, k_U^\alpha]$ are nested inside the $\alpha=0$ supports $[1-\delta_l,\, 1+\delta_r]$ and $[k_1,\, k_3]$ with $k_1\ge 0$, every $(\alpha,\gamma) \in [0,1]^2$ satisfies $1-\delta_l \le u_L^\alpha \le \gamma u_U^\alpha + (1-\gamma)u_L^\alpha \le u_U^\alpha \le 1+\delta_r$ and $0\le k_1 \le k_L^\alpha \le \kag \le k_U^\alpha \le k_3$. Since $1-\delta_l > 0$, it follows that $k_1/(1+\delta_r) \le \kappa(\alpha,\gamma) \le k_3/(1-\delta_l)$ throughout $[0,1]^2$. At the corners $(0,1)$ and $(0,0)$, $\kappa(0,1) = k_1/(1+\delta_r)$ and $\kappa(0,0) = k_3/(1-\delta_l)$, so both endpoints are attained. Because $u_L^\alpha, u_U^\alpha, k_L^\alpha, k_U^\alpha$ are continuous in $\alpha$ and the denominator is strictly positive on $[0,1]^2$, $\kappa$ is continuous on the connected domain $[0,1]^2$; by the intermediate value theorem its image is the entire interval $[k_1/(1+\delta_r),\, k_3/(1-\delta_l)]$, depending only on the $\alpha=0$ supports. For integer nominal capacities, $\lceil \kappa(\alpha,\gamma) \rceil$ therefore spans the exact same finite set of integers $T$, and because the crisp problem at each integer $T$ depends only on $(w_{i,j}, p_{i,j}, c_{i,j}, \Rtarget, T)$, the library of optimal designs is invariant to the membership-function shape. $\square$}
+
+\rev{\textbf{Proof of Proposition~\ref*{M-prop:envelope}.} Fix $(\alpha,\gamma) \in [0,1]^2$ and let $m_{\min} = m_{\min}(\alpha,\gamma)$ and $m_{\max} = m_{\max}(\alpha,\gamma)$. Since $\delta_{i,j,l} < 1$ for every non-null catalog option $(i,j)$, $0 < m_{\min} \le m_{i,j}(\alpha,\gamma) \le m_{\max}$ for all installed options. For any design $\mathbf{x}$ and operational subset $S \subseteq I(\mathbf{x})$, multiplying by the non-negative integer modal capacities $w_{i,x_i} \ge 0$ and summing over $i \in S$ yields $m_{\min} W_S \le W_S^\alpha(\gamma) \le m_{\max} W_S$. Because $W_S$ is an integer, $W_S \ge \lceil \kag / m_{\min} \rceil$ implies $m_{\min} W_S \ge \kag$, which implies $W_S^\alpha(\gamma) \ge \kag$, which in turn implies $m_{\max} W_S \ge \kag$ and hence $W_S \ge \lceil \kag / m_{\max} \rceil$. Thus the families of accepted subsets satisfy $\mathcal{F}(\mathbf{x}; \lceil \kag/m_{\min} \rceil) \subseteq \mathcal{F}_{\mathrm{het}}(\mathbf{x}; \alpha,\gamma) \subseteq \mathcal{F}(\mathbf{x}; \lceil \kag/m_{\max} \rceil)$, and summing non-negative subset probabilities gives $R(\mathbf{x}, \lceil \kag/m_{\min} \rceil) \le \Rsys^{\alpha,\gamma}(\mathbf{x}) \le R(\mathbf{x}, \lceil \kag/m_{\max} \rceil)$ for every design $\mathbf{x}$. Consequently, the sets of designs meeting $\Rtarget$ are nested in the same order, so taking the minimum cost (with the convention $\min \emptyset = +\infty$) reverses the inequalities and gives Equation~(\ref*{M-eq:envelope_bracket}). Finally, since $m_{i,j}(\alpha,\gamma)$ is non-increasing in $\delta_{i,j,l}$ and non-decreasing in $\delta_{i,j,r}$, replacing option spreads by the global bounds $(\max_{i,j} \delta_{i,j,l}, \min_{i,j} \delta_{i,j,r})$ and $(\min_{i,j} \delta_{i,j,l}, \max_{i,j} \delta_{i,j,r})$ weakens $m_{\min}$ downward and $m_{\max}$ upward, yielding the coarser global envelope. $\square$}
+
 \textbf{Proof of Theorem~\ref*{M-thm:bb_bounds}.} (i) Capacities are non-negative, so the capacity of any subset
 of a completion is at most the capacity of all its units, and $W_{\mathrm{part}} + w_{i,j} + \sum_{l>i} w_l^{\mathrm{max}}$
 bounds the latter from above. If this bound is below $\kag$, no subset reaches the threshold.
@@ -907,6 +952,8 @@ $p_{i,j}$ & Reliability of choice $j$ in subsystem $i$ \\
 $\tilde{w}_i$ & Triangular fuzzy capacity of component $i$, $(w_{i,L}^0, w_i, w_{i,U}^0)$ \\
 $W_S$, $\WS$ & Modal and fuzzy aggregate capacity of subset $S$, $\WS = \sum_{i \in S} \tilde{w}_i$ \\
 $\delta_l, \delta_r$ & Common proportional left and right capacity spreads ($\delta$ when equal) \\
+\rev{$\delta_{i,j,l}, \delta_{i,j,r}$} & \rev{Option-specific proportional left and right capacity spreads} \\
+\rev{$\tilde{u};\, u_L^\alpha, u_U^\alpha$} & \rev{Common capacity-unit fuzzy number and its $\alpha$-cut endpoints} \\
 $\tilde{k}$ & Triangular fuzzy demand threshold, $(k_1, k_2, k_3)$ \\
 $\eta$ & Relative half-width of the demand forecast in the sensitivity study \\
 $\Rtarget$ & Prescribed minimum system reliability \\
@@ -916,6 +963,7 @@ $\alpha$, $\gamma$ & Cut level and Hurwicz optimism index, both in $[0, 1]$ \\
 $w_{i,L}^\alpha, w_{i,U}^\alpha$; $k_L^\alpha, k_U^\alpha$ & Lower and upper $\alpha$-cut endpoints of $\tilde{w}_i$ and $\tilde{k}$ \\
 $\kag$, $w_i^\alpha(\gamma)$ & Hurwicz values of the threshold and of capacity $i$ \\
 $m(\alpha,\gamma)$ & Capacity multiplier under common proportional spreads \\
+\rev{$m_{i,j}(\alpha,\gamma);\, m_{\min}, m_{\max}$} & \rev{Option-specific capacity multiplier and cell-wise envelope bounds} \\
 $\kappa(\alpha,\gamma)$, $T$ & Effective threshold $\kag / m(\alpha,\gamma)$ and its integer value $T = \lceil \kappa \rceil$ \\
 $\gamma_T(\alpha)$ & Boundary of the region $\{\lceil\kappa\rceil = T\}$ in the policy square \\
 $\lambda$ & Confidence level of a possibilistic chance constraint, $\lambda \in (0, 1]$ \\
@@ -928,6 +976,7 @@ $R_{\mathrm{prob}}(\mathbf{x})$ & Reliability under the probabilistic counterpar
 \midrule
 \multicolumn{2}{@{}l}{\textbf{Optimization and search}} \\
 $Z(\mathbf{x})$, $Z^*$ & Total capital cost; minimum feasible cost (incumbent during the search) \\
+\rev{$Z^*(T)$, $Z^*_{\mathrm{het}}(\alpha,\gamma)$} & \rev{Minimum feasible cost at integer threshold $T$ and under heterogeneous spreads at $(\alpha,\gamma)$} \\
 $\mathcal{X}^*$ & Set of minimum-cost feasible designs \\
 $\bar{Z}$ & Capital budget \\
 $r$ & Required expected necessity reliability on the cost--necessity frontier \\
@@ -937,17 +986,20 @@ $\epsilon$ & Numerical tolerance on reliability comparisons, $\epsilon = 10^{-12
 $R_{\mathrm{ub}}$ & Optimistic upper bound on the reliability of any completion of a partial design \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{Abbreviations}} \\
+\rev{CT} & \rev{Combustion turbine} \\
 FOR & Forced outage rate of a generating unit \\
 IEEE RTS-79 & IEEE Reliability Test System (1979) \\
 MTTF, MTTR & Mean time to failure, mean time to repair \\
 TFN & Triangular fuzzy number \\
+\rev{TrFN} & \rev{Trapezoidal fuzzy number} \\
 Wk/n:G & Weighted $k$-out-of-$n$:G (system) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\clearpage
 
-\bibliographystyle{elsarticle-harv}
+\bibliographystyle{SageH}
 \bibliography{sn-bibliography}
 
 \end{document}

@@ -200,14 +200,14 @@ class FrontMatterClaims(unittest.TestCase):
         menu = MENU["menu"]
         self.assertEqual(len(menu), 7)
         self.assertEqual((min(d["cost"] for d in menu), max(d["cost"] for d in menu)), (130, 203))
-        self.assertIn("seven fleets costing \\$130--203\\,M cover the whole index range", a)
+        self.assertIn("seven fleets costing \\$130--203\\,M cover the entire square", a)
         repl = load("replication_v10.json")
         self.assertEqual(repl["rts"]["designs_at_no_grid_cell"], 2)
-        self.assertIn("two of which a $30$-cell grid over the indices never finds", a)
+        self.assertIn("a $30$-cell grid misses two fleets", a)
         crisp = BASE["decision"]["rts"]["crisp"]
-        self.assertIn(f"fails the reliability target on ${100 * crisp['fails_target']:.1f}\\%$ of the range", a)
-        self.assertIn(f"overpays on a further ${100 * crisp['meets_at_higher_cost']:.1f}\\%$", a)
-        self.assertIn("the two indices act on the design only through one integer threshold", a)
+        self.assertIn(f"crisp design fails on ${100 * crisp['fails_target']:.1f}\\%$", a)
+        self.assertIn(f"overpays on ${100 * crisp['meets_at_higher_cost']:.1f}\\%$", a)
+        self.assertIn("collapses to finitely many crisp integer thresholds", a)
 
 
 class ScalingClaims(unittest.TestCase):
@@ -407,7 +407,7 @@ class WordingGuards(unittest.TestCase):
         """K4: American spelling in the prose (labels, file names and citation keys excepted)."""
         british = re.compile(r"\b(optimis|minimis|maximis|normalis|factoris|parameteris|characteris|"
                              r"generalis|discretis|hybridis|formalis|organis|stylis)(e|es|ed|er|ing|ation)\b"
-                             r"|\bmodell(ed|ing)\b|\banalys(e|ed)\b|\b(neighbour|favour|favours|centre|artefact)\b", re.I)
+                             r"|\bmodell(ed|ing)\b|\banalys(e|ed)\b|\b(neighbour|favour|favours|centre|artefact|judgement)\b", re.I)
         protect = re.compile(r"\\(label|ref|eqref|cite[a-z]*|input|includegraphics|texttt|url|href)(\[[^\]]*\])?\{[^}]*\}")
         sources = {"manuscript": MAIN, "supplement": SUPP}
         for path in sorted(MS.glob("table_*.tex")):

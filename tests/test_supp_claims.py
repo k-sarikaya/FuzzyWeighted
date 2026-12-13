@@ -45,6 +45,18 @@ class ArtifactStatements(unittest.TestCase):
         v = json.loads((GEN / "uncertainty_baseline_v6.json").read_text())["oracle_verification"]
         self.assertEqual(v["published_RM_bisection"], 0.5977)
         self.assertIn("as $0.5977$ by bisection", SUPP)
+        self.assertNotIn("under any evaluation level", SUPP)
+        self.assertIn("$1.4(1-\\nu)$", SUPP)
+        self.assertIn("$153/256 = 0.59765625$", SUPP)
+        self.assertIn("$21.96$", SUPP)
+        self.assertIn("$22.52$", SUPP)
+        from fuzzy_wkon.uncertain_oracle import verify_example
+        ex = verify_example()
+        for row in ex["component_terms"]:
+            for nu in (0.9, 0.8, 0.7, 0.6):
+                val_str = f"{row['inv_at_1_minus_nu'][nu]:.2f}"
+                token = f"\\mathbf{{{val_str}}}" if row["active"][nu] else f"${val_str}$"
+                self.assertIn(token, SUPP)
 
     def test_interpreted_scaling_sizes(self):
         d = json.loads((GEN / "scaling_campaign.json").read_text())

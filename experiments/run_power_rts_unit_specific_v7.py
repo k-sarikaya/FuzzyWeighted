@@ -248,7 +248,6 @@ def table(report: dict) -> str:
     diff = [r for r in report["cells"] if r["diff"]]
     lines = [
         r"\begin{table}[!htbp]",
-        r"\providecommand{\revtablecolor}{}\revtablecolor",
         r"\centering",
         r"\caption{Policy cells of the IEEE RTS-79 fleet in which unit-specific capacity spreads change the "
         r"optimal fleet relative to the common spread $\delta=0.10$. Unit-specific spreads: hydro "

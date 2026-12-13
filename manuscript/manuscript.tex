@@ -1,9 +1,10 @@
 \documentclass[Review,sagev,times]{sagej}% SAGE class v1.20, Review option (single column, 12 pt), Vancouver
 \usepackage{lineno}
 \usepackage{url}
-\graphicspath{{figures/}{../figures/}}
+\graphicspath{{./}{figures/}{../figures/}}
 \usepackage{multirow}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 % Tables wider than the text block are scaled down to the text width (never enlarged).
@@ -16,7 +17,9 @@
   \let\origtable\table \let\endorigtable\endtable
   \renewenvironment{table}[1][htbp]{\origtable[#1]\centering\let\tabular\fittabular\let\endtabular\endfittabular}{\endorigtable}}
 \makeatother
-\newcommand{\new}[1]{#1}
+\newif\ifmarked
+\newcommand{\rev}[1]{\ifmarked\textcolor{blue}{#1}\else#1\fi}
+\pdfstringdefDisableCommands{\def\rev#1{#1}}
 % Numbered results: \stmt{counter}{label}{Name} prints `Name n' and sets the label.
 \newcounter{lemma}\newcounter{definition}\newcounter{proposition}\newcounter{corollary}\newcounter{theorem}\newcounter{remark}
 \newcommand{\stmt}[3]{\refstepcounter{#1}\label{#2}#3~\csname the#1\endcsname}
@@ -54,17 +57,7 @@ Tokat Gaziosmanpa\c{s}a University, 60150 Tokat, T\"urkiye.}
 \email{kadir.sarikaya@gop.edu.tr}
 
 \begin{abstract}
-A weighted $k$-out-of-$n$:G system works when the total capacity of its working components reaches a demand
-threshold. In early-stage design both the unit capacities and the demand are often expert estimates, yet the
-weighted models with imprecise capacities that we identified keep the demand crisp and evaluate given designs. This paper models capacities and demand as triangular fuzzy numbers and compares them by a
-Hurwicz rule on $\alpha$-cuts with a cut level and an optimism index. The rule contains the crisp model, the
-interval worst and best cases and the necessity-, possibility- and credibility-based chance constraints, so
-the attitude towards imprecision becomes an explicit design input. When all capacities share one proportional
-spread, the two indices act on the design only through one integer threshold; a two-phase branch-and-bound
-algorithm certifies the optimal design at each threshold, and a finite list of designs covers every index value.
-On a generation fleet built from the IEEE Reliability Test System, seven fleets costing \$130--203\,M cover the
-whole index range, two of which a $30$-cell grid over the indices never finds, and the crisp design fails the
-reliability target on $6.8\%$ of the range and overpays on a further $32.1\%$.
+\rev{In early-stage design of capacity-additive infrastructure, both component capacities and aggregate demand thresholds carry epistemic uncertainty, yet existing fuzzy weighted $k$-out-of-$n$:G studies keep demand crisp and focus on evaluation rather than optimal design. This study formulates and exactly solves the dual-fuzzy redundancy-allocation problem. Using a Hurwicz comparison rule on $\alpha$-cuts, the method embeds crisp, interval, necessity, possibility, and credibility criteria within a single policy square. Under common proportional spreads, the square collapses to finitely many crisp integer thresholds whose optimal design menu is invariant to membership shape for fixed supports and is certified via two-phase branch-and-bound; under heterogeneous spreads, envelope bracketing certifies minimum cost from scalar bounds whenever the two bounds coincide. On an IEEE RTS-79 generation fleet, seven fleets costing \$130--203\,M cover the entire square, whereas a $30$-cell grid misses two fleets and the crisp design fails on $6.8\%$ of the policy square and overpays on $32.1\%$ (failure rises to $15.6\%$ under published 2024 U.S. capital costs and to $39.2\%$ under doubled outage rates). Pricing epistemic caution explicitly lets planners match budgets or regulatory guarantees to certified fleets and identify equal- or near-equal-cost alternatives with higher necessity reliability.}
 \end{abstract}
 
 \keywords{Weighted $k$-out-of-$n$:G system, fuzzy reliability, redundancy allocation, possibilistic chance constraint, Hurwicz criterion, branch-and-bound, generation adequacy}
@@ -82,96 +75,80 @@ working components reaches a threshold $k$:
   \sum_{i=1}^{n} w_i \, s_i \;\geq\; k, \quad s_i \in \{0, 1\},
 \end{equation*}
 where $s_i = 1$ when component $i$ works. The model generalizes the $k$-out-of-$n$:G system to components of
-unequal performance, as in generation fleets, pumping stations and production lines with parallel units. Wu
-and Chen\cite{WuChen1994} gave the $O(n\cdot k)$ recursion that underlies later evaluation methods\cite{Kuo2007}.
-The model has since been extended to multi-state components and performance levels\cite{Zhuang2022,DingZuoLisnianski2010,Levitin2005},
-three-state components\cite{Eryilmaz2019}, randomly weighted and heterogeneous
-components\cite{ZHANG2021107184,EryilmazSarikaya2014}, the capacity lost upon system failure\cite{Eryilmaz2021},
-dynamic and time-dependent settings of weighted and related $k$-out-of-$n$ systems\cite{EryilmazBozbulut2014,Xu2025}, several component types with optimization of the
-design\cite{Ozkut2025}, and maintenance planning\cite{Sharifi2023corr,LorvandKelkinnama2023,Yang2022cbm,SinghSingh2025};
-related $k$-out-of-$n$ structures continue to be generalized\cite{Gao2024sparse}.
+unequal performance, as in generation fleets, pumping stations and production lines with parallel units.
 
-Most of this literature treats the capacities $w_i$ as precisely known, and the threshold $k$ as a fixed
+Most of the Wk/n:G literature treats the capacities $w_i$ as precisely known and the threshold $k$ as a fixed
 constant. In early-stage infrastructure design neither holds. Unit capacities change with wear and ambient
-conditions and are often known through expert estimates, and the threshold is a design judgement derived from
+conditions and are often known through expert estimates, and the threshold is a design judgment derived from
 regulations, demand forecasts or engineering consensus. Both carry epistemic uncertainty, which arises from
 incomplete knowledge rather than from variability in repeated trials, and for which a probability distribution
-adds an assumption that the data do not support\cite{Helton2004,Zio2009}; possibility theory represents such
-knowledge without a distributional assumption\cite{InuiguchiRamik2000,DuboisPrade2012}. \new{To make the
+adds an assumption that the data do not support\rev{\cite{Helton2004,Zio2009,BaudritDuboisGuyonnet2006}}; possibility theory represents such
+knowledge without a distributional assumption\cite{InuiguchiRamik2000,DuboisPrade2012}. To make the
 consequences concrete, consider a regional grid operator that must deliver ``at least $180$\,MW'' at peak
 demand. The figure is a regulator's target negotiated from demand projections, and the available output of
-each unit depends on ambient temperature and wear.} A crisp formulation fixes both sides at nominal values and
+each unit depends on ambient temperature and wear. A crisp formulation fixes both sides at nominal values and
 thereby adopts a risk posture without stating it: a design feasible at nominal capacities may have zero
 necessity of meeting demand over the plausible range of capacities, whereas requiring demand to be met with
 high necessity may need considerably more redundancy and capital.
 
-\textbf{Imprecise thresholds and capacities.} Several threshold models relax the crisp $k$, but each keeps
-the threshold precise in some sense: multi-state models use several crisp values\cite{Zhuang2022},
-phased-mission models a crisp value per phase\cite{WangXingAmari2020,WU2025110678}, and random-threshold
-models a probability distribution that needs frequency data\cite{Oszczypala2024}.
-On the component side, Ding et al.\cite{DingZuoLisnianski2010} represent the weights and state probabilities
-of multi-state weighted systems by fuzzy numbers and evaluate adequacy against a prescribed demand; within
-Liu's uncertainty theory, Gao et al.\cite{Gao2018} and Wei et al.\cite{WeiShiZhang2025a,WeiShiZhang2025b}
-analyze weighted systems whose weights and states are uncertain variables, and Sheng and Ke\cite{ShengKe2020}
-multi-state $k$-out-of-$n$ systems. In all of these the threshold is a prescribed constant, and no design problem is posed. Fuzzy
-reliability expressions for weighted and consecutive structures\cite{ChaubeSingh2016,NegiSinghBisht2021,NegiSingh2019},
-possibilistic reliability of $k$-out-of-$n$ systems\cite{HuangLiLiu2010} and fuzzy or possibilistic
-allocation models\cite{Chebouba2020,Ashraf2019,ZhaoLiu2005,MANECKSHAW2026129956} likewise fuzzify the component
-side while the failure boundary stays crisp; in a fuzzy-goal model of a multi-state weighted allocation the
-reliability requirement and the budget are fuzzy, but capacities and threshold are crisp\cite{Ebrahimipur2011}.
-Allocation models also fix one reading of the imprecise data in advance: a possibility\cite{LiuIwamura1998} or
-credibility\cite{Liu2002,HuangJiangYeh2020} chance constraint, or a minimax-regret criterion over
-intervals\cite{FeizollahiModarres2012}.
+\rev{Once both sides of the success condition are imprecise, $\sum_{i \in S} \tilde{w}_i \,\tilde{\ge}\, \tilde{k}$ is no longer a numerical inequality, and a declared comparison rule is required to define which subsets of working components count as successful and what the reported reliability means. Addressing this problem requires both a transparent possibilistic comparison rule and an exact optimization procedure capable of mapping how capital expenditure trades against the strength of the reliability guarantee across risk postures. The remainder of this paper is organized as follows. Section~\ref{sec:lit_review} reviews the related literature, summarizes the strengths and limitations of prior frameworks, and identifies the research gaps addressed here. Section~\ref{sec:theory} develops the dual-fuzzy model and the Hurwicz comparison rule. Section~\ref{sec:redundancy_framework} formulates the design problem, proves the scalar-threshold reduction, membership-shape invariance and heterogeneous-spread bracketing, and presents the two-phase exact solver. Sections~\ref{sec:benchmarks} and~\ref{sec:results} present the parameter-elicitation protocol, the IEEE RTS-79 case study, and the parametric, baseline and sensitivity results. Section~\ref{sec:discussion} presents managerial implications and limitations, and Section~\ref{sec:conclusion} concludes. Proofs, the notation table, two literature-derived instances that replicate the findings, the scaling study and the script-level provenance of every number are provided in the Supplementary Material.}
 
-Once both sides of the success condition are fuzzy, the condition is no longer an inequality between numbers,
-and a comparison rule must be chosen. The rule decides which subsets of working components count as successful
-and therefore what the reported reliability means, yet it is rarely stated. Table~\ref{tab:lit_position}
-compares this work with the closest studies.
+\section{\rev{Literature review and research gaps}} \label{sec:lit_review}
+
+\subsection{\rev{Weighted \texorpdfstring{$k$-out-of-$n$:G}{k-out-of-n:G} evaluation and redundancy optimization}} \label{sec:lit_wkn}
+
+\rev{Exact reliability evaluation of binary Wk/n:G systems with integer weights $w_i$ and threshold $k$ dates back to Wu and Chen\cite{WuChen1994}, who introduced an $O(n\cdot k)$ dynamic-programming recursion over cumulative capacity states; universal generating function (UGF) methods provide an algebraic counterpart for capacity-additive and multi-state systems\cite{Levitin2005}. Subsequent weighted studies have extended evaluation to multi-state components and performance levels\cite{DingZuoLisnianski2010,Zhuang2022,Bisht2023} (with fuzzy weights in Ding et al.\cite{DingZuoLisnianski2010}), two-type architectures\cite{EryilmazSarikaya2014}, three-state components\cite{Eryilmaz2019}, randomly weighted components\cite{ZHANG2021107184}, capacity lost upon system failure\cite{Eryilmaz2021}, and dynamic or repairable structures\cite{EryilmazBozbulut2014,SinghSingh2025}, including $L_z$-transform evaluation of repairable heterogeneous weighted $(k_1,k_2)$-out-of-$n$ solar power systems\cite{BishtSingh2025}. Sharifi and Taghipour\cite{Sharifi2023corr} optimized inspection intervals for a weighted $k$-out-of-$n$ system with multi-state load-sharing components. Related unweighted $k$-out-of-$n$ and general redundant-system studies address dynamic degradation\cite{Xu2025}, sparse consecutive structures\cite{Gao2024sparse}, and replacement or condition-based maintenance planning\cite{LorvandKelkinnama2023,Yang2022cbm}. Across this literature, the failure threshold $k$ remains crisp and the focus is on reliability evaluation or maintenance rather than catalog design optimization (with component capacities treated as crisp outside the fuzzy-weight\cite{DingZuoLisnianski2010} and random-weight\cite{ZHANG2021107184} formulations).}
+
+\rev{On the design side, redundancy allocation problems (RAPs) select discrete component types and counts to optimize cost or reliability\cite{Kuo2007,DeviGarg2023}. Recent allocation studies use both analytical and heuristic methods: Sun et al.\cite{SunZhangZhao2022} derived optimal hot-standby allocation policies for randomly weighted $k$-out-of-$n$:G systems under stochastic and expectation orderings, maximizing stochastic total capacity under known weight distributions; Ling et al.\cite{LingLeiKuo2024} proposed a sequential two-stage variational Bayesian inference metaheuristic for crisp reliability--redundancy allocation; and {\"O}zkut and T{\"u}t{\"u}nc{\"u}\cite{Ozkut2025} studied crisp Wk/n:G design optimization with multiple component types. Metaheuristics dominate larger RAP benchmarks\cite{DeviGarg2023,LingLeiKuo2024}, but they provide no certificate of global optimality, a gap that matters most when equal-cost designs differ in reliability.}
+
+\subsection{\rev{Imprecise capacities, thresholds, and fuzzy or robust allocation}} \label{sec:lit_fuzzy}
+
+\rev{Several studies relax the crisp threshold $k$, yet each retains a precise failure boundary: multi-state models specify several crisp levels\cite{Zhuang2022}, phased-mission models assign one crisp threshold per phase\cite{WangXingAmari2020,WU2025110678}, and random-threshold models require a probability distribution supported by frequency data\cite{Oszczypala2024}. On the component side, Ding et al.\cite{DingZuoLisnianski2010} represent weights and state probabilities of multi-state weighted systems as fuzzy numbers against a fixed crisp demand; within Liu's uncertainty theory\cite{Liu2015}, Gao et al.\cite{Gao2018}, Sheng and Ke\cite{ShengKe2020} and Wei et al.\cite{WeiShiZhang2025a,WeiShiZhang2025b} evaluate weighted or multi-state systems whose weights and states are uncertain variables against a crisp threshold, without posing a design problem. Fuzzy reliability expressions for weighted and consecutive systems\cite{ChaubeSingh2016,NegiSingh2019,NegiSinghBisht2021} and posbist $k$-out-of-$n$ reliability\cite{HuangLiLiu2010} likewise keep the failure threshold crisp and address evaluation only.}
+
+\rev{Fuzzy and robust redundancy allocation studies incorporate epistemic parameter uncertainty into design, typically for series--parallel structures. Soltani and Sadjadi\cite{SoltaniSadjadi2014} formulated robust active RAP models with component-type choice under fuzzy component reliabilities and costs represented by triangular and trapezoidal membership functions, trading expected reliability against reliability deviation and constraint violation, while Soltani et al.\cite{SoltaniSadjadiTavakkoli2014} solved cold-standby series--parallel RAP with interval component reliabilities via min--max regret and exact Benders' decomposition, and Feizollahi and Modarres\cite{FeizollahiModarres2012} developed exact methods for a min--max regret RAP with interval component reliabilities. Fuzzy-goal multi-state weighted allocation\cite{Ebrahimipur2011} fuzzifies reliability and budget goals while keeping capacities and threshold crisp, and metaheuristic fuzzy or interval RAP models\cite{ZhaoLiu2005,Ashraf2019,HuangJiangYeh2020,Chebouba2020,MANECKSHAW2026129956} fuzzify component parameters while fixing one comparison criterion in advance (a possibility\cite{LiuIwamura1998} or credibility\cite{Liu2002} reading) and reporting results at isolated parameter settings rather than across the full risk-attitude space. Table~\ref{tab:lit_position} summarizes the closest studies together with their main strengths and limitations.}
 
 \begin{table}[!htbp]
+\ifmarked\color{blue}\fi
 \centering
-\caption{Comparison with the closest related Wk/n:G frameworks. ``Uncertain'': Liu's uncertain measure rather
-than a possibility distribution. ``n/a'': no comparison between two imprecise quantities arises. Design task:
-``Eval.'' computes the reliability of a given design; ``Heuristic opt.'' optimizes the design without a
-certificate of global optimality; ``Exact opt.'' optimizes it and certifies the global optimum.}
+\caption{\rev{Comparison of related weighted $k$-out-of-$n$:G and fuzzy/robust redundancy-allocation studies, illustrating their modeling scope, strengths (pros) and limitations (cons). ``Uncertain'': Liu's uncertainty measure. ``Eval.'': reliability evaluation of a given design; ``Heuristic opt.'': metaheuristic without global certificate; ``Exact opt.'': certified global optimum; ``Imp.'': imprecise.}}
 \label{tab:lit_position}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lcccccccc}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.35cm}cc>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{2.85cm}@{}}
 \hline
-\textbf{Feature} & \shortstack{Ding\\et al.\cite{DingZuoLisnianski2010}} & \shortstack{Gao\\et al.\cite{Gao2018}} & \shortstack{Negi\\et al.\cite{NegiSinghBisht2021}} & \shortstack{Ashraf\\et al.\cite{Ashraf2019}} & \shortstack{Eryilmaz\\\& Ucum\cite{Eryilmaz2021}} & \shortstack{Maneckshaw\\et al.\cite{MANECKSHAW2026129956}} & \shortstack{Wei\\et al.\cite{WeiShiZhang2025a}} & \shortstack{\textbf{This}\\\textbf{paper}}\\
+\textbf{Study} & \textbf{Structure} & \textbf{Imp.\ $w_i$} & \textbf{Imp.\ $k$} & \textbf{Task / method} & \textbf{Strengths (pros)} & \textbf{Limitations (cons)}\\
 \hline
-$\tilde{w}_i$ Fuzzy & Yes & Uncertain & No & No & No & No & Uncertain & \textbf{Yes}\\
-$\tilde{k}$ Fuzzy & No & No & No & No & No & No & No & \textbf{Yes}\\
-Design task & Eval. & Eval. & Eval. & \shortstack{Heuristic\\opt.} & Eval. & \shortstack{Heuristic\\opt.} & Eval. & \shortstack{\textbf{Exact}\\\textbf{opt.}}\\
-Declared ordering & No & n/a & No & No & n/a & No & n/a & \textbf{Yes}\\
+Ding et al.\cite{DingZuoLisnianski2010} & Multi-state Wk/n & Fuzzy & No & Eval.\ (UGF) & Handles fuzzy weights and state probabilities & Crisp demand; no design optimization\\
+Ebrahimipour et al.\cite{Ebrahimipur2011} & Multi-state Wk/n & No & No & Heuristic opt.\ (GA) & Multi-objective fuzzy-goal formulation & Capacities and threshold crisp; no certificate\\
+Eryilmaz \& Sarikaya\cite{EryilmazSarikaya2014} & Two-type Wk/n:G & No & No & Eval.\ (exact) & Exact closed-form recursion for two unit types & Deterministic weights and threshold; evaluation only\\
+Soltani \& Sadjadi\cite{SoltaniSadjadi2014} & Series--parallel RAP & No$^{\dagger}$ & No & Robust opt.\ (fuzzy) & Component choice; TFN and trapezoidal MFs & Non-weighted topology; no fuzzy capacity threshold\\
+Soltani et al.\cite{SoltaniSadjadiTavakkoli2014} & Series--parallel RAP & No$^{\dagger}$ & No & Exact opt.\ (Benders) & Exact min--max regret over interval reliabilities & Cold-standby series--parallel; no weighted threshold\\
+Gao et al.\cite{Gao2018} & Binary Wk/n & Uncertain & No & Eval.\ (analytic) & Epistemic weights/states via uncertainty theory & Crisp threshold; no design optimization\\
+Eryilmaz \& Bozbulut\cite{Eryilmaz2019} & Three-state Wk/n & No & No & Eval.\ (exact) & Captures partial performance states exactly & Crisp weights and threshold; evaluation only\\
+Ashraf et al.\cite{Ashraf2019} & Series--parallel RAP & No$^{\dagger}$ & No & Heuristic opt.\ (PSO) & Models type-2 fuzzy component parameters & Fixed comparison rule; no optimality certificate\\
+Negi et al.\cite{NegiSinghBisht2021} & Consecutive Wk/n & No$^{\dagger}$ & No & Eval.\ (UGF) & Extends fuzzy evaluation to complex topologies & Crisp weights and threshold; evaluation only\\
+Sun et al.\cite{SunZhangZhao2022} & Random Wk/n:G & Random & No & Policy opt.\ (stoch.) & Analytical hot-standby allocation orderings & Needs weight distributions; maximizes capacity, not cost\\
+Oszczypa{\l}a et al.\cite{Oszczypala2024} & $k$-out-of-$n$ & No & Random & Sim.\ opt.\ (CTMC/MC) & Captures stochastic threshold variability & Needs frequency distribution for $k$; unweighted\\
+Ling et al.\cite{LingLeiKuo2024} & Series--parallel RRAP & No & No & Heuristic opt.\ (VBI) & Fast two-stage population stratification & Crisp parameters; no optimality certificate\\
+Wei et al.\cite{WeiShiZhang2025a} & Two-stage Wk/n & Uncertain & No & Eval.\ (bisection) & Importance measures under uncertainty theory & Crisp threshold; evaluation only\\
+Bisht \& Singh\cite{BishtSingh2025} & Repairable Wk/n & No & No & Eval.\ ($L_z$-transf.) & Dynamic heterogeneous Wk/n; solar application & Crisp weights and thresholds; evaluation only\\
+Maneckshaw et al.\cite{MANECKSHAW2026129956} & Series--parallel RAP & No$^{\dagger}$ & No & Heuristic opt.\ (NSGA) & Hesitant fuzzy and interval multi-objective RAP & Non-weighted; fixed aggregation; no certificate\\
+\textbf{This paper} & \textbf{Catalog Wk/n:G} & \textbf{Fuzzy} & \textbf{Fuzzy} & \textbf{Exact opt.\ (B\&B)} & \textbf{Declared Hurwicz rule; full policy-square menu; shape invariance; certified B\&B; envelope bracketing} & \textbf{Independent components; common spreads for the reduction; exact certification up to $n=20$; capital-only objective}\\
+\hline
+\multicolumn{7}{@{}p{13.0cm}@{}}{\scriptsize $^{\dagger}$Fuzzifies component reliabilities, lifetimes or costs rather than a weighted capacity-versus-demand threshold. Abbreviations: B\&B, branch and bound; CTMC/MC, continuous-time Markov chain / Monte Carlo; GA, genetic algorithm; MF, membership function; NSGA, non-dominated sorting genetic algorithm; PSO, particle swarm optimization; (R)RAP, (reliability--)redundancy allocation problem; TFN, triangular fuzzy number; UGF, universal generating function; VBI, variational Bayesian inference.}\\
 \hline
 \end{tabular}
 \end{table}
 
-\textbf{Contributions.} This paper poses the redundancy-allocation problem of a Wk/n:G system whose capacities
-and demand are both triangular fuzzy numbers and solves it exactly. It makes three contributions.
-\begin{enumerate}
-  \item \textbf{A declared comparison rule.} Capacity and demand are compared by a Hurwicz rule on $\alpha$-cuts
-  with two parameters, a cut level $\alpha$ and an optimism index $\gamma$. The usual readings of imprecise data
-  (the crisp model, the interval worst and best cases, and necessity-, possibility- and credibility-based chance
-  constraints) are points of this policy square, so they can be compared on one instance with one solver.
-  \item \textbf{The optimal design for every parameter value.} Because the system succeeds through the sum of
-  its capacities, a common proportional spread scales that sum by one factor, and the two parameters act on the
-  design only through one integer threshold. A number of crisp problems of the same order as a $30$-cell grid, one per threshold, gives the
-  optimal design at every point of the square instead of at the points of a grid, together with the exact
-  regions on which each design is optimal.
-  \item \textbf{A certified exact solver and an engineering case study.} A two-phase branch-and-bound algorithm
-  returns the most reliable of the minimum-cost designs and certifies its global optimality. On a generation
-  fleet built from the IEEE Reliability Test System (RTS-79)\cite{IEEERTS1979}, the complete solution is a
-  short menu of fleets with their cost and guarantee, and it shows what a grid study, the crisp model, one-sided
-  fuzzy models and a probabilistic counterpart lose.
-\end{enumerate}
-The model and the rule are developed in Section~\ref{sec:theory}, the design problem and its exact solution in
-Section~\ref{sec:redundancy_framework}, the case study in Section~\ref{sec:benchmarks} and the results in
-Section~\ref{sec:results}; Section~\ref{sec:discussion} discusses how a posture is chosen and the limitations.
-Proofs, the notation table, two literature-derived instances that replicate the findings, the scaling study and
-the script-level provenance of every number are given in the Supplementary Material.
+\subsection{\rev{Research gaps and contributions}} \label{sec:gaps}
+
+\rev{Table~\ref{tab:lit_position} points to four gaps at the intersection of weighted $k$-out-of-$n$:G reliability and redundancy allocation under epistemic uncertainty. This paper addresses all four within one exact framework:}
+\begin{itemize}
+  \item \rev{\textbf{Gap 1 (Dual-fuzzy weighted design).} Existing fuzzy or uncertain weighted $k$-out-of-$n$:G studies treat only the component side as imprecise while keeping the demand threshold $k$ crisp, and almost all address evaluation rather than cost-minimizing design. Here we formulate the discrete catalog redundancy-allocation problem with both fuzzy capacities $\tilde{w}_i$ and a fuzzy demand threshold $\tilde{k}$, supported by a three-step parameter-elicitation procedure (Sections~\ref{sec:theory}, \ref{sec:opt_model} and~\ref{sec:elicitation}).}
+  \item \rev{\textbf{Gap 2 (Undeclared comparison rules and fixed risk attitudes).} When both aggregate capacity and demand are imprecise, the success event depends on the ordering rule, yet prior fuzzy allocation models fix one criterion in advance (necessity, possibility, credibility or minimax regret). We introduce a Hurwicz rule on $\alpha$-cuts over $(\alpha,\gamma)\in[0,1]^2$ that nests the crisp model, interval bounds, and necessity-, possibility- and credibility-based chance constraints within one policy square (Section~\ref{sec:family}, Proposition~\ref{prop:chance}, Corollary~\ref{cor:credibility}).}
+  \item \rev{\textbf{Gap 3 (Lack of certified global optimality under imprecise thresholds).} Fuzzy and interval redundancy-allocation models rely predominantly on metaheuristics, which cannot certify minimum cost or maximum reliability among equal-cost feasible fleets. We develop a two-phase lexicographic branch-and-bound solver with admissible capacity, suffix-cost and reliability bounds that certifies both objectives up to $n=20$ (Section~\ref{sec:solver}, Algorithm~\ref{alg:exact_solver}, Theorems~\ref{thm:bb_bounds}--\ref{thm:optimality}).}
+  \item \rev{\textbf{Gap 4 (Grid blindness and parameter sensitivity).} Parametric fuzzy studies typically sample a coarse grid of $(\alpha,\gamma)$ points, missing optimal designs between grid nodes, and leave open how strongly the optimal menu depends on membership shape, spread homogeneity, forced outage rates and capital costs. We prove a scalar-threshold reduction with closed-form region boundaries that yields the complete finite design menu, establish fixed-support shape invariance of that menu, derive envelope-bracketing bounds for heterogeneous spreads, quantify sensitivity to membership shapes, outage rates and capital costs on the IEEE RTS-79 fleet, and translate the menu into a managerial decision workflow (Sections~\ref{sec:reduction}, \ref{sec:results} and~\ref{sec:managerial}, Theorem~\ref{thm:reduction}, Corollary~\ref{cor:partition}, Propositions~\ref{prop:shape_inv} and~\ref{prop:envelope}).}
+\end{itemize}
 
 \section{Dual-fuzzy model and comparison rule} \label{sec:theory}
 
@@ -189,6 +166,9 @@ is the interval
 \label{eq:tfn_cut}
 \end{equation}
 the closure of the support at $\alpha=0$; the cuts are nested and shrink to the modal value at $\alpha=1$.
+
+\rev{\textbf{\stmt{remark}{rem:tfn}{Remark} (Choice of membership shape).}
+Triangular fuzzy numbers serve as the baseline representation. When sparse records or expert consensus justify only a conservative lower bound, a nominal (modal) value and an optimistic upper bound, a linear possibility distribution adds no core width or curvature parameter that the available information does not support\cite{DuboisPrade2012,BaudritDuboisGuyonnet2006}. Definition~\ref{def:hurwicz}, the proof of Lemma~\ref{lem:crisp_equiv} and the exact solver of Section~\ref{sec:solver} depend on the membership functions only through the $\alpha$-cut endpoints $[A_L^\alpha, A_U^\alpha]$, so they carry over to trapezoidal and nonlinear fuzzy numbers once Equation~\eqref{eq:tfn_cut} is replaced by the corresponding $\alpha$-cuts. Proposition~\ref{prop:shape_inv} identifies which properties of the design menu are invariant to membership shape, and Section~\ref{sec:elicitation} describes how the fuzzy inputs are elicited.}
 
 \subsection{Hurwicz evaluation rule} \label{sec:hurwicz}
 At cut level $\alpha$ the aggregate capacity of $S$ is the interval $[W_{S,L}^\alpha,W_{S,U}^\alpha]$ and the
@@ -295,7 +275,7 @@ Table~\ref{tab:nesting} collects the readings that the square contains.
 \centering
 \caption{Classical readings of the success condition $\WS\ge\tilde{k}$ as points of the policy
 square (triangular capacities and threshold; Proposition~\ref{prop:chance} and Corollary~\ref{cor:credibility}, with
-$\lambda\in(0,1]$). Readings marked ``outside'' are compared with the square in Section~\ref{sec:baselines_res};
+$\lambda\in(0,1]$). \rev{For flat-core shapes such as trapezoidal fuzzy numbers, $\alpha=1$ spans the core interval rather than collapsing to a single crisp modal value.} Readings marked ``outside'' are compared with the square in Section~\ref{sec:baselines_res};
 Supplementary Material S6 maps each reading to its threshold and optimal design on the IEEE RTS-79 fleet.}
 \label{tab:nesting}
 \footnotesize
@@ -432,8 +412,23 @@ and $\kappa(1,\gamma)=k_2$. Solving one crisp problem per attainable value of $T
 design at \emph{every} point of the square, including the points between the grid lines. The reduction also
 shrinks the computation: the reliability recursion of Section~\ref{sec:solver} carries a state space
 proportional to the integer threshold, and $T$ replaces a much larger threshold obtained by scaling the fuzzy
-endpoints to integers. The reduction requires common proportional spreads; with component-specific spreads the
-multiplier depends on the subset and each cell must be solved separately (Section~\ref{sec:robustness}).
+endpoints to integers.
+
+\rev{\textbf{\stmt{proposition}{prop:shape_inv}{Proposition} (Shape invariance of the design menu).}
+\textit{Let the common capacity unit $\tilde{u}$ (so that $\tilde{w}_i = w_i\tilde{u}$) and the demand threshold $\tilde{k}$ be any fuzzy numbers with nested $\alpha$-cuts $[u_L^\alpha, u_U^\alpha]$ and $[k_L^\alpha, k_U^\alpha]$ whose endpoints are continuous in $\alpha$, sharing the fixed supports $[1-\delta_l,\, 1+\delta_r]$ ($\delta_l\in[0,1)$, $\delta_r\ge 0$) and $[k_1,\, k_3]$ ($k_1\ge 0$) at $\alpha=0$. Then the effective threshold $\kappa(\alpha,\gamma) = \kag / (\gamma u_U^\alpha + (1-\gamma) u_L^\alpha)$ has image $[k_1/(1+\delta_r),\, k_3/(1-\delta_l)]$ over $(\alpha,\gamma)\in[0,1]^2$, independent of the membership shape. With integer nominal capacities, the set of attainable integer thresholds $T = \lceil\kappa(\alpha,\gamma)\rceil$ and hence the library of optimal designs (the design menu) are identical for all such membership shapes.}}
+
+\rev{The proof (Supplementary Material S10) uses continuity of $\kappa$ on the connected square $[0,1]^2$ together with the fact that the extrema are attained at the corners $(0,1)$ and $(0,0)$. Membership shape therefore affects \emph{only} where each region lies in $[0,1]^2$ (its area share and whether a coarse grid hits it), the integrated reliabilities $R_N(\mathbf{x}) = \int_0^1 \Rsys^{\alpha,0}(\mathbf{x})\,d\alpha$ and $R_\Pi(\mathbf{x}) = \int_0^1 \Rsys^{\alpha,1}(\mathbf{x})\,d\alpha$ (defined by the same column integrals for any fuzzy numbers with nested $\alpha$-cuts), and the behavior along $\alpha=1$: for point-core shapes (TFN and nonlinear power cuts) $\alpha=1$ collapses to the crisp modal threshold $k_2$, whereas for flat-core trapezoidal shapes $\alpha=1$ spans the core interval. Section~\ref{sec:robustness} quantifies these shape effects on the IEEE RTS-79 fleet.}
+
+\rev{\textbf{Scope of the common-spread assumption and heterogeneous bracketing.} Only the scalar-threshold reduction (Theorem~\ref{thm:reduction}), its closed-form region boundaries (Corollary~\ref{cor:partition}) and fixed-support menu invariance (Proposition~\ref{prop:shape_inv}) require common proportional capacity spreads ($\delta_l\ne\delta_r$ is allowed). With option-specific spreads $(\delta_{i,j,l}, \delta_{i,j,r})$, the multiplier $m_{i,j}(\alpha,\gamma) = 1 - \delta_{i,j,l}(1-\alpha) + \gamma(\delta_{i,j,l}+\delta_{i,j,r})(1-\alpha)$ varies across catalog options, so the success condition does not collapse to one scalar threshold and the finite crisp library need not contain every optimum. All other results hold without restriction: the Hurwicz rule and its crisp equivalence (Definition~\ref{def:hurwicz}, Lemma~\ref{lem:crisp_equiv}), the possibilistic readings of the rule and their properties (Propositions~\ref{prop:chance}--\ref{prop:alpha_monotone}, Corollary~\ref{cor:credibility}), and the two-phase exact solver with its global lexicographic optimality certificate (Section~\ref{sec:solver}, Algorithm~\ref{alg:exact_solver}, Theorems~\ref{thm:bb_bounds}--\ref{thm:optimality}) apply directly cell by cell to arbitrary option-specific spreads on scaled integer capacities. Even under option-specific spreads, Proposition~\ref{prop:envelope} uses the scalar-threshold library of Theorem~\ref{thm:reduction} to bracket the exact minimum cost at each cell.}
+
+\rev{\textbf{\stmt{proposition}{prop:envelope}{Proposition} (Envelope bracketing for heterogeneous spreads).}
+\textit{Let every non-null catalog option $(i,j)$ have an integer modal capacity $w_{i,j}$ and proportional spreads $(\delta_{i,j,l},\delta_{i,j,r})$ with $0\le\delta_{i,j,l}<1$ and $\delta_{i,j,r}\ge 0$, and at cell $(\alpha,\gamma)$ let $m_{\min}(\alpha,\gamma) = \min_{i,j} m_{i,j}(\alpha,\gamma)$ and $m_{\max}(\alpha,\gamma) = \max_{i,j} m_{i,j}(\alpha,\gamma)$ (which are bounded in turn by the global spread envelopes $(\max_{i,j}\delta_{i,j,l},\, \min_{i,j}\delta_{i,j,r})$ and $(\min_{i,j}\delta_{i,j,l},\, \max_{i,j}\delta_{i,j,r})$). Let $Z^*(T)$ denote the minimum feasible cost of the crisp modal problem at integer threshold $T$ (with $Z^*(T)=+\infty$ if $T$ is infeasible). Then the minimum feasible cost $Z^*_{\mathrm{het}}(\alpha,\gamma)$ of the heterogeneous-spread problem satisfies}
+\begin{equation}
+Z^*\!\left(\left\lceil \frac{\kag}{m_{\max}(\alpha,\gamma)} \right\rceil\right) \;\le\; Z^*_{\mathrm{het}}(\alpha,\gamma) \;\le\; Z^*\!\left(\left\lceil \frac{\kag}{m_{\min}(\alpha,\gamma)} \right\rceil\right).
+\label{eq:envelope_bracket}
+\end{equation}}
+
+\rev{The proof (Supplementary Material S10) follows from monotonicity of the coherent Wk/n:G structure in component capacities. Whenever the two scalar bounds in Equation~\eqref{eq:envelope_bracket} coincide, the minimum cost $Z^*_{\mathrm{het}}(\alpha,\gamma)$ is certified without invoking Phase~1 of the unreduced search, and only iso-cost candidate fleets of cost $Z^*_{\mathrm{het}}$ need be checked in Phase~2 under the heterogeneous capacities. Equality of the cost bounds certifies cost alone and does not certify the secondary tie-breaking design, because two equal-cost fleets can achieve different reliabilities under heterogeneous spreads (Section~\ref{sec:robustness}). Only cells with a strict cost gap require the full unreduced search.}
 
 \subsection{Two-phase exact solver} \label{sec:solver}
 Metaheuristics dominate recent allocation studies\cite{DeviGarg2023}, but instances of moderate size remain
@@ -448,14 +443,13 @@ quantities bound the completions: $W^{\mathrm{max}}_i = \sum_{l>i} w_l^{\mathrm{
 minimum additional cost of subsystems $i+1,\dots,n$ that supply at least $q$ further units of capacity,
 computed once by a suffix dynamic program.
 
-Solving both lexicographic levels in one traversal would require tracking equal-cost subtrees while the cost
-incumbent is still decreasing. The search is therefore split into two exact phases. Phase~1 certifies the
+Solving both lexicographic levels in one traversal would require maintaining secondary reliability incumbents alongside a decreasing cost incumbent. The search is therefore split into two exact phases. Phase~1 certifies the
 minimum feasible cost $Z^*$; Phase~2 fixes $Z^*$ and searches only the designs of cost $Z^*$ for the most
-reliable one. Both phases explore options in ascending cost order and apply two pruning tests: a subtree is
+reliable one. Both phases explore options in ascending cost order and apply the same two admissible pruning tests: a subtree is
 discarded if even the largest units of the remaining subsystems cannot reach the threshold or if its cost lower
 bound $Z_{\mathrm{next}}+\Zsuf_i(q_{\mathrm{next}})$ \emph{strictly} exceeds the incumbent; and if an optimistic
 completion, in which every unassigned subsystem carries the largest reliability and the largest effective
-capacity of its catalog, falls below $\Rtarget$. The incumbent is seeded with the cost of a greedy feasible
+capacity of its catalog, falls below $\Rtarget$. \rev{In Phase~2 the strict inequality $>$ is required so equal-cost completions remain eligible at the secondary level; Phase~1 shares the same pruning kernel for uniformity (although pruning on $\ge Z^*$ would also be admissible in Phase~1).} The incumbent is seeded with the cost of a greedy feasible
 design. Algorithm~\ref{alg:exact_solver} states the search. Capacity comparisons are exact, because the
 $\alpha$-cut endpoints and Hurwicz values are computed in rational arithmetic and scaled to integers;
 reliability comparisons use the tolerance $\epsilon = 10^{-12}$, so the optimality guarantee holds up to
@@ -488,7 +482,7 @@ Section~\ref{sec:solver}; the implementation applies the pruning tests on entry 
 }
 \FPhaseOne{$1, 0, 0, \pi_0$}\;
 \lIf{$Z^* = \infty$}{\Return \textsf{Infeasible}}
-\textbf{Phase 2:} repeat the traversal with $Z^*$ fixed and the same pruning tests, carrying the partial design; at each leaf with $Z_{\mathrm{part}} = Z^*$ and $\Rsys(\pi_{\mathrm{part}}) > R^*$ set $R^* \gets \Rsys(\pi_{\mathrm{part}})$, $\mathbf{x}^* \gets \mathbf{x}_{\mathrm{part}}$\;
+\textbf{Phase 2:} \rev{initialize $R^* \gets 0$ and} repeat the traversal with $Z^*$ fixed and the same pruning tests, carrying the partial design; at each leaf with $Z_{\mathrm{part}} = Z^*$ and $\Rsys(\pi_{\mathrm{part}}) > R^*$ set $R^* \gets \Rsys(\pi_{\mathrm{part}})$, $\mathbf{x}^* \gets \mathbf{x}_{\mathrm{part}}$\;
 \Return $(\mathbf{x}^*, Z^*, R^*)$\;
 \end{algorithm}
 
@@ -500,7 +494,7 @@ given in Supplementary Material S10.
 every completion has zero reliability. (ii) If $Z_{\mathrm{next}} + \Zsuf_{i}(q_{\mathrm{next}}) > Z^{*}$, no
 completion improves on the incumbent under the lexicographic objective.}
 
-The inequality in (ii) must be strict: a completion of equal cost may still improve the secondary objective,
+The inequality in (ii) must be strict \rev{in Phase~2}: a completion of equal cost may still improve the secondary objective,
 which is why Algorithm~\ref{alg:exact_solver} tests $>$ and not $\ge$.
 
 \textbf{\stmt{theorem}{thm:rel_bound}{Theorem} (Optimistic reliability bound).}
@@ -537,6 +531,14 @@ apply; the frontier is computed here by exhaustive enumeration.
 
 \section{Case study: IEEE RTS-79 generation fleet} \label{sec:benchmarks}
 
+\subsection{\rev{Eliciting the fuzzy data}} \label{sec:elicitation}
+\rev{Before parameterizing the case study, we outline how the fuzzy capacities $\tilde{w}_i$ and demand threshold $\tilde{k}$ are constructed in practical applications:}
+\begin{enumerate}
+  \item \rev{\textbf{Operational and engineering records.} Where historical or manufacturer derating data exist, the modal capacity $w_i$ is set to the nameplate rating and the support endpoints $[w_{i,L}^0, w_{i,U}^0]$ to plausible seasonal or ambient-condition limits (for example, seasonal hydro output caps\cite{IEEERTS1979} or projected summer thermal deratings\cite{BartosChester2015}). Similarly, the demand support $[k_1, k_3]$ is anchored to multi-year peak-load forecast error bands or regulatory planning margins\cite{Carvallo2018}.}
+  \item \rev{\textbf{Structured expert elicitation.} When operational records are unavailable at early-stage design, domain experts provide three points (a conservative lower bound, a most plausible value and an optimistic upper bound)\cite{SandriDuboisKalfsbeek1995,KabirPapadopoulos2018} or, to counter the expert overconfidence documented in reliability forecasting\cite{Hemming2020}, the modal value together with a central plausibility interval (such as the $\alpha=0.5$ cut), from which the linear support follows directly.}
+  \item \rev{\textbf{Multi-expert aggregation and spread-homogeneity check.} Estimates from multiple experts are pooled either conservatively, for safety-critical systems, by the disjunctive (maximum) combination of the experts' possibility distributions\cite{SandriDuboisKalfsbeek1995}, which is conservatively bounded by the trapezoidal envelope $(\min_e a_{1,e}, \min_e a_{2,e}, \max_e a_{2,e}, \max_e a_{3,e})$ that dominates every expert's distribution, or by weighted averaging of the experts' endpoints when calibrated performance weights are available\cite{Hemming2020}. The resulting relative spreads $(\delta_{i,j,l}, \delta_{i,j,r})$ are then inspected: when unit classes share a common proportional spread (or are represented by one for screening), the scalar-threshold reduction of Theorem~\ref{thm:reduction} yields the complete policy-square solution in one pass; when unit classes differ materially, the envelope bracketing of Proposition~\ref{prop:envelope} and the unreduced search of Section~\ref{sec:solver} apply without restricting the spreads.}
+\end{enumerate}
+
 \subsection{Instance and protocol} \label{sec:rts_benchmark}
 The generation fleet of the IEEE Reliability Test System\cite{IEEERTS1979} has $n=10$ bays that must meet a
 peak regional demand $\tilde{k}=(162,180,198)$~MW, whose spread represents the uncertainty of the peak-load
@@ -545,7 +547,13 @@ unit classes of Table~\ref{tab:rts_units}, so the catalog has $3^{10}=59{,}049$ 
 available only at Bays~3--6, so a fleet contains at most four of them. The availability of a unit is
 $p=1-\mathrm{FOR}=\mathrm{MTTF}/(\mathrm{MTTF}+\mathrm{MTTR})$, with the forced outage rate (FOR) and the mean
 times to failure and to repair computed from the unit statistics of the source. RTS-79 reports operating costs
-only, so the capital costs are an illustrative assumption of this study. The static reliability of a fleet is
+only, so the capital costs are an illustrative assumption of this study. \rev{In Table~\ref{tab:rts_units},
+hydro and combustion-turbine units share the same unit cost ($0.90$~M\$/MW) while hydro has higher availability
+($0.99$ against $0.90$), which favors hydro-heavy fleets in the baseline. Multiplying all costs by a common
+positive constant leaves every optimal fleet unchanged, so only relative technology costs matter, and
+minimizing overnight capital expenditure alone excludes fuel and operating expenses. Section~\ref{sec:robustness}
+therefore tests a capital-cost regime based on published 2024 U.S. estimates\cite{EIA2024CapCost} and a $\pm 20\%$
+class-level perturbation study.} The static reliability of a fleet is
 the probability of no capacity shortfall, computed from the capacity outage probability distribution of its
 units; for the crisp model at the modal demand, $\Rsys\ge 0.95$ is a single-snapshot loss-of-load probability of
 at most $0.05$ at peak demand. The complete catalog is listed in Supplementary Material S6.
@@ -572,19 +580,24 @@ Coal steam & 155 & 0.96 & 135 & 0.87 & 9--10\\
 \end{table}
 
 \textbf{Capacity spreads.} In the base case every capacity is a TFN with the common proportional spread
-$\delta=0.10$, $\tilde{w}_i=(0.9w_i,\,w_i,\,1.1w_i)$. The spread has an operational motivation: the output of
-thermal units, and of combustion turbines in particular, falls in hot weather as combustion air density drops,
-whereas hydraulic output is largely insensitive to air temperature. RTS-79 gives seasonal capacity limits for its
-hydro units but no partial-outage data for thermal units, so the base case uses one spread for all units, and
-Section~\ref{sec:robustness} replaces it by unit-specific spreads.
+$\delta=0.10$, $\tilde{w}_i=(0.9w_i,\,w_i,\,1.1w_i)$. \rev{The $10\%$ downside is anchored in RTS-79 itself:
+Table~6 of the source caps hydro output at $90\%$ of nameplate ($45$~MW out of $50$~MW) in the third and fourth
+quarters. At the design stage the season of the binding peak, and hence whether this cap applies, is not fixed in advance, so the cap is used as a bound on the plausible downside rather than as a scheduled derating; Section~\ref{sec:robustness} also evaluates the seasonal cap explicitly as the unit-specific hydro spread $(45,50,50)$~MW. For climate-vulnerable generating stations across the western United States, heat and drought are projected
+for 2040--2060 to reduce average summertime capacity by $1.1\%$--$3.0\%$ and by up to $7.2\%$--$8.8\%$ under a
+ten-year drought\cite{BartosChester2015}, while a retrospective study of twelve Western U.S. utilities found that most long-term
+integrated resource plans overestimated peak-demand growth\cite{Carvallo2018}. The projected deratings lie within the $10\%$ downside, so $\delta_l=0.10$ is a conservative envelope, whereas the evidence of over-forecasting, if anything, favors a downward-skewed demand band. Because RTS-79 omits partial thermal deratings
+(reporting full outages only in the note to its Table~4), the base case adopts a symmetric $\delta=0.10$ modeling
+envelope across all units (with the $+10\%$ upside representing a symmetric upper bound rather than an RTS-79 datum)
+and a symmetric $\pm 10\%$ modeling band on peak demand; Section~\ref{sec:robustness} sweeps $\delta$ and demand half-width over
+$[0.02,0.20]$, tests asymmetric seasonal regimes and replaces the common spread by unit-specific spreads.}
 
 \textbf{Protocol.} The instance is solved on the $30$-cell grid $\alpha\in\{0.0,\allowbreak 0.3,\allowbreak 0.5,\allowbreak 0.7,\allowbreak 0.9,\allowbreak 1.0\}$,
 $\gamma\in\{0.0,\allowbreak 0.3,\allowbreak 0.5,\allowbreak 0.7,\allowbreak 1.0\}$, and the complete parametric
 solution of Theorem~\ref{thm:reduction} is computed over the whole square. Two instances derived from published
 allocation problems, a $14$-subsystem instance based on Fyffe et al.\cite{Fyffe1968} and a $10$-subsystem
 instance based on the pharmaceutical plant of Garg and Sharma\cite{Garg2013}, are used to check whether the
-findings recur; neither is the original optimization problem, and their catalogs are given in
-Supplementary Material S4 and S5, and the replication of the findings in Supplementary Material S8. A synthetic family measures scalability (Section~\ref{sec:scaling}). The
+findings recur; neither is the original optimization problem, \rev{and their adaptations and parameter summaries are given in
+Supplementary Material S4 and S5 (with the full discrete catalogs in the public repository)}, and the replication of the findings in Supplementary Material S8. A synthetic family measures scalability (Section~\ref{sec:scaling}). The
 computational pipeline and the script behind each result are documented in Supplementary Material S2.
 
 \subsection{Baselines} \label{sec:baselines_def}
@@ -654,8 +667,7 @@ $\alpha \in (0.091, 0.254]$, between grid cells that prescribe D1 and D3. D6 ($1
 $1\times155$~MW coal, \$180\,M, $3.3\%$) is optimal on the necessity column $\gamma=0$ for
 $\alpha \in [0.351, 0.474)$, between grid cells that prescribe D7 and D5. Neither neighbor is optimal there: D5
 supplies $200$~MW and cannot meet an effective threshold above $200$~MW, and D7 costs \$23\,M more than D6. The
-design changes discontinuously at the region boundaries, so interpolating between two grid nodes can name a
-design that is optimal at neither. Each of the $30$ cells was re-solved independently and agreed with the region
+design changes discontinuously at the region boundaries, \rev{so restricting attention to adjacent grid nodes misses any intermediate design that is optimal at neither node}. Each of the $30$ cells was re-solved independently and agreed with the region
 assigned to it on cost, reliability and design.
 
 Table~\ref{tab:policy_menu}, the design menu, also shows a trade-off that the grid hides. D5, optimal on $61\%$
@@ -700,7 +712,7 @@ under the pessimistic rule ($\gamma=0$) the cost rises to \$203\,M ($+12.8\%$), 
 with a weaker guarantee: a design prescribed on the column $\gamma=1$ is one whose success is possible at the
 stated confidence, not necessary, and on the design menu every design cheaper than \$180\,M has $R_N = 0$. At
 $\alpha=0$ the necessity reliability of the prescribed design falls from $0.95$ at $(0,0)$ to $0.00$ at $(0,1)$
-(Supplementary Material S6 plots both quantities against $\gamma$).
+(Supplementary Material S6 plots both quantities against $\gamma$). \rev{When a decision maker instead fixes $\gamma$ from a certainty equivalent $W^*$ that an expert assigns within an aggregate-capacity interval $[W_{\min},W_{\max}]$, via $\gamma = (W^*-W_{\min})/(W_{\max}-W_{\min})$, the closed-form boundaries of Corollary~\ref{cor:partition} quantify robustness to elicitation error: at $\alpha=0.5$, D5 remains optimal for all $\gamma < 0.612$, whereas at $\alpha=0$, D7 holds only for $\gamma < 0.175$.}
 
 \textbf{Crisp and dual-fuzzy reliability of the same design.} Table~\ref{tab:crisp_vs_fuzzy} compares, for each
 design D1--D7, the classical crisp reliability with the reliability under the dual-fuzzy rule, and separates
@@ -745,6 +757,8 @@ the prescription depends on a distributional assumption that the data do not fix
 Pharmaceutical-derived instance the probabilistic design (cost $133$) is likewise optimal at no posture and
 fails the target on $33.5\%$ of the square.
 
+Possibilistic evaluation reduces to comparisons of $\alpha$-cut endpoints, which is what allows the exact solver to propagate capped capacity distributions; Liu's uncertainty theory\cite{Liu2015} is a different formalism, and replacing the possibilistic oracle by the uncertain-measure oracle of Wei et al.\cite{WeiShiZhang2025a} changes the prescription on both derived instances (Supplementary Material S4; the oracle is verified in Supplementary Material S3).
+
 \subsection{Menu designs need not be efficient in necessity} \label{sec:frontier}
 Each menu design minimizes cost subject to the target in its own cell; it is not selected for its necessity
 reliability. We enumerated all $3^{10} = 59{,}049$ designs and solved the frontier problems of
@@ -768,9 +782,8 @@ largest $R_N$ ($0.360$), dominated by the \$170\,M frontier design.}
 \label{fig:true_pareto_frontier}
 \end{figure}
 
-\subsection{Robustness to the spread model and the target} \label{sec:robustness}
-The capacity spread, the demand spread and the target are assumptions rather than data, and
-Supplementary Material S6 varies each of them on the fleet. The main results are as follows.
+\subsection{\rev{Robustness to spreads, membership shape, reliability and capital costs}} \label{sec:robustness}
+The capacity spread, the demand spread, \rev{the membership shape, the unit forced outage rates, the capital costs} and the target are assumptions rather than fixed constants; \rev{the main sensitivity results on the IEEE RTS-79 fleet are summarized below, with additional breakdowns for spread sweeps, target sensitivity, unit-specific spreads and the external 2024 capital-cost menu\cite{EIA2024CapCost} in Supplementary Material S6.}
 \begin{itemize}
 \item \emph{Size of the common spread.} For $\delta$ from $0.02$ to $0.20$ the necessity-cell threshold
 $T=\lceil 198/(1-\delta)\rceil$ rises from $203$ to $248$~MW and the cost from \$180\,M to \$265\,M
@@ -786,108 +799,104 @@ from \$180\,M to \$256\,M and lowers the optimistic boundary cost to \$127\,M.
 arrangements at their threshold: the loss of any single unit drops the working capacity below $T$. Over
 $\Rtarget\in\{0.90,\dots,0.99\}$, a fleet that still reaches $T$ after the loss of its largest unit becomes
 optimal at $\Rtarget=0.97$ in the modal cell (\$212\,M) and at $0.98$ in the other two (\$180\,M and \$266\,M).
-\item \emph{Unit-specific spreads.} With the hydro capacity $(45,50,50)$~MW given by the seasonal limits of
+\item \emph{Unit-specific spreads \rev{and envelope bracketing}.} With the hydro capacity $(45,50,50)$~MW given by the seasonal limits of
 RTS-79 and assumed thermal spreads, the reduction fails and each of the $30$ cells is solved by the unreduced
-exact search (all within $600$~s). The optimal fleet changes in $7$ of the $30$ cells and its cost in $6$, in
+exact search (all within $600$~s; \rev{total solver time $1{,}363$~s, slowest $234$~s}). The optimal fleet changes in $7$ of the $30$ cells and its cost in $6$, in
 both directions: on the necessity side the common spread over-invests (at $(0.3,0)$ the unit-specific optimum
 costs \$180\,M instead of \$203\,M), and on the possibility side it under-invests by \$9--22\,M in five cells.
 Under perturbed thermal spreads one cell selects a \$171\,M fleet (one 155~MW coal unit and two 20~MW
-combustion turbines) that is the crisp optimum of no integer threshold, so heterogeneous spreads can select a design that only the unreduced search finds.
+combustion turbines) that is the crisp optimum of no integer threshold, so heterogeneous spreads can select a design that only the unreduced search finds. \rev{Proposition~\ref{prop:envelope} certifies the exact minimum cost $Z^*_{\mathrm{het}}$ from the scalar envelope in $23$ of the $30$ cells ($18$ of $25$ with $\alpha<1$), so the unreduced Phase~1 search is needed only in the remaining $7$ cells. These take $242$~s with the compiled backend, and the envelope solves and the interpreted Phase~2 check across the $23$ certified cells add $269$~s, giving $511$~s against $1{,}363$~s for the full unreduced search (all on the desktop workstation of Supplementary Material S2; breakdown in Supplementary Material S6). The Phase~2 tie-break is still required: in cell $(0.5,0)$ both bounds certify \$180\,M, yet $T_{\mathrm{low}}=194$~MW selects D5 and $T_{\mathrm{high}}=205$~MW selects D6, so the scalar bounds alone do not identify which equal-cost fleet is optimal; only evaluating the $73$ catalog fleets that cost \$180\,M under the heterogeneous capacities resolves it.}
+\item \rev{\emph{Membership-function shape.} Table~\ref{tab:rts_mf_for} (top) compares the triangular baseline with two trapezoidal fuzzy numbers (TrFNs, flat cores $\pm 3\%$ and $\pm 5\%$) and two power-law $\alpha$-cuts $[a_1+\alpha^q(a_2-a_1),\, a_3-\alpha^q(a_3-a_2)]$ with $q\in\{0.5, 2.0\}$, all on the same $\pm 10\%$ support. As Proposition~\ref{prop:shape_inv} predicts, all five shapes give the same $73$ thresholds ($148$--$220$~MW) and the same menu D1--D7. Shape moves only the region boundaries. Narrower shoulders ($q=0.5$) enlarge the D5 region, raise $R_N(\text{D5})$ and lower crisp failure; wider cores or shoulders (TrFN $\pm 5\%$, $q=2.0$) have the opposite effect. D7 keeps $R_N=0.951$ under every shape. Because the TrFNs have flat cores, their thresholds at $\alpha=1$ span $170$--$192$~MW and $163$--$199$~MW instead of the single value $T=180$~MW. For the non-triangular shapes the region boundaries follow from the same construction with the triangular cut endpoints replaced by $u_L^\alpha$, $u_U^\alpha$, $k_L^\alpha$ and $k_U^\alpha$; at each $\alpha$ the threshold $\kappa$ remains a ratio of two functions linear in $\gamma$, so every boundary is still available in closed form in $\gamma$ and the areas follow by numerical integration over $\alpha$. The crisp baseline uses the modal (core-midpoint) threshold $T=180$~MW for every shape.}
+\item \rev{\emph{Component forced outage rates.} Scaling every $\mathrm{FOR}_i = 1 - p_i$ from $0.5$ to $2.0$ (Table~\ref{tab:rts_mf_for}, bottom) keeps all $73$ thresholds feasible but changes fleet composition, cost and menu size. Fleet aging ($\times 1.5$, $\times 2.0$) raises costs and pushes crisp failure to $39.2\%$. Halving FOR also raises crisp failure, from $6.8\%$ to $22.5\%$: with more reliable units the crisp modal model replaces the \$180\,M, $200$~MW four-hydro fleet by a \$167\,M, $188$~MW mix ($12$~MW oil, $76$~MW coal and $100$~MW oil), which cuts the spare capacity above modal demand from $20$~MW to $8$~MW and fails every posture with $T > 188$~MW.}
+\item \rev{\emph{Capital-cost structure.} Table~\ref{tab:rts_cost_sensitivity} compares the baseline costs (C0) with U.S.\ Energy Information Administration (EIA, January 2024) overnight capital costs\cite{EIA2024CapCost} (C1) and with $1{,}000$ independent uniform $[0.8, 1.2]$ class-level perturbations of C0 (C2). C1 applies the EIA reference-plant costs per kW without scale adjustment: \$1{,}606/kW for aeroderivative combustion turbines, \$4{,}103/kW for ultra-supercritical coal and \$7{,}073/kW for hydro. EIA does not assess oil-fired steam units, so the $12$~MW and $100$~MW oil classes keep their C0 cost ratios to the small and large coal units (\$5{,}350/kW and \$4{,}004/kW). Under C1 the overnight capital expenditure (CapEx) of hydro is $4.4$ times that of a combustion turbine per kW, and the CapEx-only objective, which excludes fuel and operating costs, further favors low-CapEx peaking units. Hydro therefore loses its advantage: the modal fleet becomes four $20$~MW combustion turbines and two $76$~MW coal units (\$752.1\,M, $R_N=0.874$), and the necessity fleet four combustion turbines and three $76$~MW coal units (\$1{,}064.0\,M, $R_N=0.994$; full menu in Supplementary Material S6). The fleet mix therefore depends on the cost inputs, but the crisp design fails on part of the square in every case: on $15.6\%$ under C1 and on between $3.5\%$ and $50.0\%$ in every one of the $1{,}000$ C2 draws. The $30$-cell grid misses $3$ menu designs under C1 and at least one in $58.6\%$ of the C2 draws.}
 \end{itemize}
+
+\input{table_rts_mf_for_v14.tex}
+
+\input{table_rts_cost_v14.tex}
+
 Across these variants the declared posture keeps changing the prescribed fleet and its cost, in both
-directions.
+directions, \rev{whereas the particular fleet mix depends on the economic and reliability inputs.}
 
 \subsection{Computational performance} \label{sec:scaling} \label{sec:baseline}
-On a synthetic family with three choices per subsystem, $n\in\{8,10,\dots,20\}$ and three demand profiles,
+\rev{On the IEEE RTS-79 benchmark, solving all $73$ crisp integer thresholds of the reduced parametric path requires $0.26$~s of cumulative compiled-backend solver time (at most $0.010$~s per threshold, and $1.4$~s total wall time including subprocess calls).} On a synthetic family with three choices per subsystem, $n\in\{8,10,\dots,20\}$ and three demand profiles,
 all $21$ instances were certified within a $600$~s budget; the slowest, $n=20$ under the design profile, took
 $459.24$~s and evaluated the exact reliability of only $89$ of $3.49\times10^{9}$ complete designs. Re-solving the $n=14$ instance without the
 reduction, against a threshold obtained by scaling the fuzzy endpoints to integers ($16{,}767$ against $T=66$),
 took $60.69$~s against $0.268$~s, a factor of $226.8$, close to the ratio of the thresholds; the reduced and
-unreduced formulations agreed on all $12$ instances up to $n=14$. A genetic algorithm given the same computing
+unreduced formulations agreed on all $12$ instances up to $n=14$\rev{, and above $n=14$ the unreduced solve exceeded the $600$~s budget because the integer-scaled threshold enlarges every convolution state space while the search tree still grows exponentially with $n$}. A genetic algorithm given the same computing
 budget and an equal-cost local refinement reached the minimum cost on all $17$ instances tested, but at $n=20$
 some seeds settled on a design of the same cost whose reliability is $0.9035$ against the certified $0.9112$.
 Without a certificate, nothing in the heuristic's output indicates that a more reliable design exists at the
 same cost. Supplementary Material S9 gives the scaling table, the ablation and the genetic-algorithm protocol.
 
-\section{Discussion} \label{sec:discussion}
+\section{\rev{Discussion and managerial implications}} \label{sec:discussion}
 
-\subsection{Choosing the posture} \label{sec:managerial}
-The square divides into three zones. Low $\alpha$ with low $\gamma$ compares the worst-case capacity with the
-worst-case threshold on the widest cut; by Proposition~\ref{prop:chance} the cell $(\alpha,0)$ demands necessity
-$1-\alpha$. This zone gives the highest cost (\$203\,M on the fleet) and suits safety-critical infrastructure in
-which shortfalls carry severe penalties. Low $\alpha$ with high $\gamma$ approaches the optimistic boundary cell,
-with the lowest cost (\$130\,M) and zero necessity of meeting demand; it suits non-critical deployments in which
-occasional shortfalls are tolerable. As $\alpha\to1$ all columns converge on the crisp design (\$180\,M).
-The pair $(\alpha,\gamma)$ need not be chosen as two free numbers; there are three ways of fixing it, in
-decreasing order of what they require from the decision maker.
+\subsection{\rev{Managerial implications}} \label{sec:managerial}
+\rev{The dual-fuzzy framework is intended for capacity planners, regulators and asset managers who must commit capital before the distributions of capacity derating and peak demand are known. On the desktop workstation of Supplementary Material S2, the reduced RTS-79 parametric path solves in under two seconds, so the trade-off between capital expenditure and reliability guarantee can be computed directly rather than left as a qualitative caveat.}
 
-\textbf{(i) A prescribed necessity level.} When a regulation, a contract or an internal standard requires demand
-to be met with necessity at least $\lambda$, Proposition~\ref{prop:chance} fixes the cell $(1-\lambda,0)$, and no
-optimism index has to be elicited. A possibility or credibility requirement fixes a cell in the same way
-(Table~\ref{tab:nesting}).
+\rev{Three practical benefits follow from the case study and baseline comparisons:}
+\begin{itemize}
+  \item \rev{\textbf{Pricing epistemic caution.} Moving from the crisp modal posture to full worst-case necessity adds \$23\,M ($+12.8\%$) on RTS-79. Planners and regulators can evaluate that increment explicitly against service-level obligations instead of absorbing an unquantified margin. The size of the premium depends on the inputs: it rises to $+17.0\%$--$+18.6\%$ under the FOR scalings of Table~\ref{tab:rts_mf_for} and to $+41.5\%$ under EIA 2024 costs (Supplementary Material S6).}
+  \item \rev{\textbf{Uncovering equal- or near-equal-cost alternatives.} Computing the complete menu exposes designs that both crisp optimization and coarse grids miss. At the same \$180\,M budget as crisp-optimal D5, menu-found D6 raises expected necessity reliability $R_N$ from $0.506$ to $0.617$ with a modest drop in $R_\Pi$ from $0.964$ to $0.953$, while the \$194\,M adequacy-constrained frontier fleet reaches $R_N=0.880$. The exact tie between D5 and D6 follows from the rounded C0 costs; under EIA 2024 costs no two menu designs cost the same, but fleet M6 costs only $1.6\%$ more than the modal fleet M5 and raises $R_N$ from $0.874$ to $0.897$ (Supplementary Material S6).}
+  \item \rev{\textbf{Exposing hidden risks in simpler baselines.} The crisp design fails the target on $6.8\%$ of the RTS-79 square (rising to $15.6\%$ under EIA 2024 costs and $39.2\%$ under doubled FOR) and overpays on $32.1\%$. One-sided fuzzy models rate D5 and D6 adequate in the necessity cell, although both have zero reliability there once capacity derating and demand upside occur together. A probabilistic counterpart needs densities that sparse data do not fix, and its prescription changes with the assumed density (Section~\ref{sec:baselines_res}). An uncertified genetic algorithm can stop at an equal-cost fleet of lower reliability without signaling the gap (Section~\ref{sec:scaling}).}
+\end{itemize}
 
-\textbf{(ii) A design menu.} Without such a requirement, the decision maker can choose among designs instead of
-parameters. The complete parametric solution is a finite menu: on the RTS-79 fleet the seven designs of
-Table~\ref{tab:policy_menu}, each with its cost, its necessity and possibility reliabilities and the share of
-the square on which it is optimal. A capital budget $\bar{Z}$ is a special case: the menu gives the design with
-the largest necessity reliability among those costing at most $\bar{Z}$. With $\bar{Z}$ set to \$150\,M no
-affordable design has a positive necessity of meeting demand, \$180\,M buys $R_N = 0.617$ (D6, the better of the
-two \$180\,M designs) and \$203\,M buys $R_N = 0.951$; under crisp adequacy the catalog offers $R_N = 0.880$ for
-\$194\,M and $0.917$ for \$198\,M (Section~\ref{sec:frontier}), designs that are not on the menu.
+\rev{In practice, planners can apply the framework in four steps:}
+\begin{enumerate}
+  \item \rev{\textbf{Elicit capacity and demand ranges.} Build the spreads from derating records or three-point expert judgment (Section~\ref{sec:elicitation}) and check whether unit classes share a common proportional spread.}
+  \item \rev{\textbf{Choose the risk posture.} Map a contractual or regulatory necessity clause directly to its matching posture (Proposition~\ref{prop:chance}, Table~\ref{tab:nesting}), select directly from the budget-guarantee menu (Table~\ref{tab:policy_menu}) when no mandate exists, or use an expert certainty equivalent as a fallback for non-critical deployments.}
+  \item \rev{\textbf{Compute the certified designs.} Generate the full menu from crisp integer thresholds under common spreads (Theorem~\ref{thm:reduction}), or apply envelope bracketing first under unit-specific spreads so the unreduced search runs only where the cost bounds leave a gap (Proposition~\ref{prop:envelope}).}
+  \item \rev{\textbf{Audit sensitivity before procurement.} The optimal unit mix shifts with relative capital costs and fleet aging (Section~\ref{sec:robustness}), whereas under common proportional spreads the menu itself does not depend on membership shape for fixed supports (Proposition~\ref{prop:shape_inv}). Verify that the preferred fleet stays optimal across plausible CapEx and FOR scenarios before committing funds.}
+\end{enumerate}
 
-\textbf{(iii) An elicited optimism index.} If an interior $\gamma$ is wanted, it follows from
-Equation~\eqref{eq:hurwicz_w} once the decision maker states a certainty equivalent $C^*$ for an interval
-$[C_{\min},C_{\max}]$: $\gamma = (C^*-C_{\min})/(C_{\max}-C_{\min})$. Because the optimal design is piecewise
-constant in $\gamma$, the elicited value matters only through the region it falls in, which
-Corollary~\ref{cor:partition} gives exactly. At $\alpha=0.5$, for example, the modal design D5 is optimal for
-every $\gamma<0.612$, so an elicitation error below that value does not change the prescription; at $\alpha=0$
-the necessity design D7 is optimal only for $\gamma<0.175$. The attitude of an individual manager is a weaker
-basis for safety-critical infrastructure than a prescribed necessity level, and we regard (iii) as a fallback.
+\rev{Table~\ref{tab:managerial_matrix} summarizes how operational context and available information map onto recommended fleet choices. Beyond power generation, the same model applies to other capacity-additive weighted $k$-out-of-$n$:G infrastructures, such as multi-pump water supply stations or production plants (as the pharmaceutical-plant instance of Supplementary Material S4 illustrates), whenever unit throughput and aggregate demand targets are known only within engineering ranges.}
 
-\textbf{What the baselines imply.} A planner who solves the crisp model, or fuzzifies one side only, commits
-without stating it to a design that is optimal for some postures and not for others, and Section~\ref{sec:baselines_res}
-shows how large the part of the square is on which that design fails the target. The probabilistic counterpart
-is not a neutral alternative: it needs densities that expert-based data do not fix, and on the case study its
-prescription changed with the density. Declaring the posture and solving over the whole square makes the
-commitment explicit and its consequences measurable. Possibilistic evaluation reduces to comparisons of
-$\alpha$-cut endpoints, which is what allows the exact solver to propagate capped capacity distributions; Liu's
-uncertainty theory\cite{Liu2015} is a different formalism, and replacing the possibilistic oracle by the
-uncertain-measure oracle of Wei et al.\cite{WeiShiZhang2025a} changes the prescription on both derived
-instances (Supplementary Material S4; the oracle is verified in Supplementary Material S3).
+\begin{table}[!htbp]
+\ifmarked\color{blue}\fi
+\centering
+\caption{\rev{Managerial decision matrix mapping operational context and available information to recommended design choices on the IEEE RTS-79 baseline. Fleets and costs refer to the illustrative baseline costs (C0); under other cost data the recommended fleets must be recomputed (Section~\ref{sec:robustness}; Supplementary Table~S14).}}
+\label{tab:managerial_matrix}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.7cm}@{}}
+\hline
+\textbf{Planning context} & \textbf{Available basis} & \textbf{Recommended option} & \textbf{RTS-79 cost and guarantee}\\
+\hline
+Safety-critical / regulated adequacy & Prescribed necessity level $\lambda>0.649$ & Worst-case necessity design & D7 (\$203\,M, $R_N=0.951$); $+12.8\%$ over crisp modal cost.\\
+CapEx-constrained standard reliability & Fixed capital budget and crisp adequacy & Budget-matched menu or adequacy frontier & D6 (\$180\,M, $R_N=0.617$, improving on D5 at equal cost) or frontier fleet (\$194\,M, $R_N=0.880$).\\
+Balanced / consensus planning & Expert ranges, symmetric tolerance & Modal / credibility baseline & D5 (\$180\,M, $R_N=0.506$); fails the target when worst-case derating and peak demand coincide.\\
+Non-critical / temporary deployment & Tight CapEx, occasional shortfall tolerable & Optimistic possibility designs & D1--D4 (\$130--158\,M) with $R_N=0$.\\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{Limitations} \label{sec:limitations}
 \begin{enumerate}
 \item Certified solution is demonstrated up to $n=20$ with three choices per subsystem; larger systems may require
 decomposition or hybridization with heuristics.
 \item The reduction of Theorem~\ref{thm:reduction} requires capacity spreads that are proportional and common to
-all components ($\delta_l\ne\delta_r$ is allowed). With component-specific spreads the exact search still
-applies cell by cell, at a higher computational cost, and the crisp family of designs need not contain the
-optimum.
+all components ($\delta_l\ne\delta_r$ is allowed). With unit-specific spreads the exact search still
+applies cell by cell, \rev{accelerated by envelope bracketing (Proposition~\ref{prop:envelope})}, at a higher computational cost, and the crisp family of designs need not contain the
+optimum. \rev{Because unreduced runtime scales with the integer-scaled threshold, direct unreduced search stays within the $600$~s budget up to $n=14$ on the common-spread synthetic family (Section~\ref{sec:scaling}), and single cells of the heterogeneous RTS-79 instance ($n=10$) take up to $234$~s. Envelope bracketing removes Phase~1 only in cost-certified cells, while the iso-cost Phase~2 check still runs on heterogeneous capacities, so larger heterogeneous instances may also need coarser capacity scaling or heuristic search.}
 \item The cost--necessity frontier and the probabilistic counterpart average over many thresholds, so they were
 computed by exhaustive enumeration, which limits them to catalogs of moderate size. Robust counterparts, such as
-budgeted uncertainty\cite{BertsimasSim2004} or minimax regret\cite{FeizollahiModarres2012}, are not points of the
+budgeted uncertainty\cite{BertsimasSim2004} or minimax regret\rev{\cite{FeizollahiModarres2012,SoltaniSadjadiTavakkoli2014}}, are not points of the
 square and were not computed.
 \item Components are statistically independent; shared-load and cascading-failure dependencies\cite{WU2025110678}
 are not modeled.
-\item The capital costs of the case study are an assumption, the two derived instances are adaptations rather
-than the original problems, and the results depend on the shapes of the membership functions, which should be
-elicited and reviewed with domain experts before industrial use.
+\item \rev{The optimization objective minimizes overnight capital expenditure only, excluding fuel and operating costs, and the two derived instances are adaptations rather than the original problems. While the optimal design menu is invariant to membership-function shape under common proportional spreads and fixed supports (Proposition~\ref{prop:shape_inv}), the menu itself changes with relative technology costs and forced outage rates, and region areas and expected necessity reliabilities also depend on the elicited membership parameters (Section~\ref{sec:robustness}); these inputs should be calibrated with domain experts before industrial deployment.}
 \end{enumerate}
 
 \section{Conclusion} \label{sec:conclusion}
-When the component capacities and the demand threshold of a weighted $k$-out-of-$n$:G system are both imprecise,
-the success condition needs a comparison rule. This paper declares that rule as a Hurwicz comparison on
-$\alpha$-cuts, which contains the crisp model, the interval worst and best cases and the necessity-, possibility-
-and credibility-based chance constraints as points of one policy square. Under common proportional capacity
-spreads the square acts on the design problem through one effective integer threshold, so the optimal design is
-known at every point of the square from a number of crisp problems of the same order as a $30$-cell grid, each certified by a two-phase
-branch-and-bound algorithm. On a generation fleet built from the IEEE Reliability Test System the complete
-solution is a menu of seven fleets costing \$130--203\,M; a $30$-cell grid over the indices never finds two of them, including a
-\$180\,M fleet with a higher necessity of meeting demand than the crisp-optimal fleet of the same cost, and the
-crisp design fails the target or overpays on a large part of the square. Simpler models of the imprecision
-thus commit the planner to an undeclared posture, whereas the complete solution prices each posture and lets the
-planner choose a design. Extending the reduction to component-specific spreads, an exact method for the
-cost--necessity frontier and dependence between components are the main directions for further work.
+\rev{This study formulated and exactly solved the redundancy-allocation problem for weighted $k$-out-of-$n$:G systems whose component capacities and demand threshold are both imprecise. The main conclusions are as follows:}
+\begin{itemize}
+  \item \rev{\textbf{One declared comparison rule.} A Hurwicz rule on $\alpha$-cut intervals makes the attitude toward imprecision an explicit design input. Its policy square $[0,1]^2$ contains the crisp model, interval worst and best cases, and necessity-, possibility- and credibility-based chance constraints (Proposition~\ref{prop:chance}, Corollary~\ref{cor:credibility}).}
+  \item \rev{\textbf{Exact reduction and shape invariance.} Under common proportional spreads, the whole square reduces to a finite sequence of crisp integer thresholds with closed-form region boundaries (Theorem~\ref{thm:reduction}, Corollary~\ref{cor:partition}). For fixed supports, the optimal design menu does not depend on membership shape (Proposition~\ref{prop:shape_inv}); shape affects only where each design is optimal and the integrated reliabilities $R_N$ and $R_\Pi$.}
+  \item \rev{\textbf{Certified solutions.} The two-phase branch-and-bound solver certifies the minimum cost and, among equal-cost designs, the maximum reliability, for common or unit-specific spreads. With the reduction it certified synthetic instances up to $n=20$ ($3.49\times 10^{9}$ designs), where a genetic algorithm with the same budget reached the minimum cost but not always the most reliable design. Under unit-specific spreads, envelope bracketing (Proposition~\ref{prop:envelope}) certified the minimum cost from scalar bounds in $23$ of the $30$ RTS-79 cells ($18$ of $25$ with $\alpha<1$).}
+  \item \rev{\textbf{Case-study findings.} On IEEE RTS-79, seven fleets costing \$130--203\,M cover the whole square, a $30$-cell grid misses two of them, and the crisp design fails the target on $6.8\%$ of the square and overpays on $32.1\%$. The fleet mix changes with capital costs and outage rates, but the crisp design fails on part of the square under every cost, outage-rate and membership-shape variant tested, with the failure share rising to $15.6\%$ under EIA 2024 costs and $39.2\%$ under doubled FOR.}
+  \item \rev{\textbf{Managerial value.} Planners can price epistemic caution (\$23\,M, $+12.8\%$, on baseline costs from the modal posture to full worst-case necessity), match a regulatory necessity clause or a capital budget directly to a certified fleet, and find equal- or near-equal-cost alternatives that crisp and grid studies miss, such as D6 instead of D5 at \$180\,M ($R_N$ from $0.506$ to $0.617$).}
+\end{itemize}
+\rev{Future work will extend the framework to lifecycle operating costs, statistical and load-sharing dependence among components, and exact bounds for the multi-threshold cost--necessity frontier.}
 
 \section*{Acknowledgements}
 Not applicable.
@@ -917,10 +926,7 @@ instances are built from published sources\cite{IEEERTS1979,Fyffe1968,Garg2013};
 data were used. The script that produces each reported result is listed in Supplementary Material S2.
 
 \subsection*{Use of generative AI}
-During the preparation of this work the author used generative AI tools to assist with language
-editing. After using these tools the author
-reviewed and edited the content as needed and takes full responsibility for the content of the
-published article.
+\rev{During the preparation of this work, the author used Claude Opus 5.5 (Anthropic), accessed through claude.ai, for language editing and manuscript formatting assistance. The author reviewed and edited all AI-generated content, taking full responsibility for the content of the publication.}
 
 \subsection*{Supplemental material}
 Supplemental material for this article is available online.

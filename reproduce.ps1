@@ -36,6 +36,9 @@ if ($Full) {
     Run "rts_rtarget_sensitivity_v9.py"
     Run "rts_unit_specific_matched_v9.py"
     Run "rts_true_frontier_v9.py"
+    Run "rts_envelope_bracketing_v14.py"
+    Run "rts_membership_for_sensitivity_v14.py"
+    Run "rts_cost_sensitivity_v14.py"
 }
 
 Write-Output "[3] fast artifacts"

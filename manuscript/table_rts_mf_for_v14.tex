@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+\ifmarked\color{blue}\fi
+\centering
+\caption{\rev{Sensitivity of the IEEE RTS-79 solution to the membership-function shape (top; fixed supports $\delta=0.10$ and $[162,198]$~MW, under which all five shapes share the $73$ integer thresholds and the seven-fleet menu D1--D7) and to the unit forced outage rates $\mathrm{FOR}_i = 1-p_i$ (bottom; triangular membership functions). ``Crisp fail / overpay'' gives the shares of the feasible square on which the crisp design fails the target or costs more than the dual-fuzzy optimum.}}
+\label{tab:rts_mf_for}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\hline
+Membership shape & Menu & Grid misses (area) & D5 area & $R_N$ (D5 / D6 / D7) & Crisp fail / overpay\\
+\hline
+Triangular (baseline) & 7 & 2 (4.8\%) & 61.1\% & 0.506 / 0.617 / 0.951 & 6.8\% / 32.1\% \\
+TrFN ($\pm 3\%$ core, $\pm 10\%$ support) & 7 & 1 (4.7\%) & 50.0\% & 0.311 / 0.474 / 0.951 & 9.7\% / 40.3\% \\
+TrFN ($\pm 5\%$ core, $\pm 10\%$ support) & 7 & 0 (0.0\%) & 44.2\% & 0.051 / 0.284 / 0.951 & 13.6\% / 42.2\% \\
+Nonlinear ($\alpha^q$, $q=0.5$) & 7 & 3 (3.8\%) & 72.8\% & 0.745 / 0.834 / 0.951 & 2.4\% / 24.8\% \\
+Nonlinear ($\alpha^q$, $q=2.0$) & 7 & 2 (12.4\%) & 50.6\% & 0.299 / 0.388 / 0.951 & 12.2\% / 37.2\% \\
+\hline
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{lcccccc}
+\hline
+$\mathrm{FOR}_i$ scale & Feas.\ $T$ & Menu & Cost range & Cost at $T=180$ / $T=220$ & Grid misses (area) & Crisp fail / overpay\\
+\hline
+$\times 0.5$ & 73/73 & 12 & \$130--198\,M & \$167\,M / \$198\,M & 3 (5.6\%) & 22.5\% / 43.6\% \\
+$\times 1.0$ & 73/73 & 7 & \$130--203\,M & \$180\,M / \$203\,M & 2 (4.8\%) & 6.8\% / 32.1\% \\
+$\times 1.5$ & 73/73 & 14 & \$135--248\,M & \$212\,M / \$248\,M & 2 (4.0\%) & 39.2\% / 39.1\% \\
+$\times 2.0$ & 73/73 & 10 & \$180--248\,M & \$212\,M / \$248\,M & 2 (2.2\%) & 39.2\% / 32.1\% \\
+\hline
+\end{tabular}
+\end{table}

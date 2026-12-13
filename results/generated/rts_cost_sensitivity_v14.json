@@ -1,0 +1,644 @@
+{
+  "description": "Capital-cost structure sensitivity on IEEE RTS-79 (C0 baseline, C1 EIA Jan 2024, C2 +/-20% 1,000 draws)",
+  "elapsed_seconds": 414.262,
+  "c1_source": {
+    "citation": "U.S. Energy Information Administration (EIA), Capital Cost and Performance Characteristics for Utility-Scale Electric Power Generating Technologies, January 2024, Table 1-2 (2023 USD)",
+    "usd_per_kw": {
+      "20": 1606,
+      "50": 7073,
+      "76": 4103,
+      "155": 4103,
+      "12": 5350,
+      "100": 4004
+    },
+    "unit_costs_m_2023": {
+      "12": 64.2,
+      "20": 32.12,
+      "50": 353.65,
+      "76": 311.828,
+      "100": 400.4,
+      "155": 635.965
+    },
+    "oil_steam_assumption": "EIA (2024) does not assess new oil-fired steam units; 12 MW and 100 MW oil steam retain their baseline per-MW ratios relative to 76 MW and 155 MW coal steam in C0.",
+    "scope_note": "Objective minimises overnight capital cost only (excluding fuel and O&M), which favours low-CapEx peaking combustion turbines relative to a total-lifecycle cost formulation."
+  },
+  "C0_baseline": {
+    "menu_size": 7,
+    "cost_min": 130.0,
+    "cost_max": 203.0,
+    "modal_cost_T180": 180.0,
+    "necessity_cost_T220": 203.0,
+    "designs_on_grid": 5,
+    "designs_missed_by_grid": 2,
+    "missed_area_share": 0.04832646411904096,
+    "baselines": {
+      "crisp": {
+        "fail_share": 0.06793318758254722,
+        "overpay_share": 0.3210083399839749,
+        "max_cost_excess": 0.38461538461538464
+      },
+      "w_only": {
+        "fail_share": 0.06793318758254722,
+        "overpay_share": 0.1709420387144736,
+        "max_cost_excess": 0.2153846153846154
+      },
+      "k_only": {
+        "fail_share": 0.06793318758254727,
+        "overpay_share": 0.16717234472997847,
+        "max_cost_excess": 0.2153846153846154
+      }
+    },
+    "menu": [
+      {
+        "label": "M1",
+        "fleet": "1 x 50 MW hydro + 1 x 100 MW oil",
+        "capacity_mw": 150,
+        "cost": 130.0,
+        "T_range": [
+          148,
+          150
+        ],
+        "area_share": 0.0021317364524517683,
+        "grid_cells": 1,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "R_N": 0.0,
+        "R_Pi": 0.08639999999999999
+      },
+      {
+        "label": "M2",
+        "fleet": "1 x 155 MW coal",
+        "capacity_mw": 155,
+        "cost": 135.0,
+        "T_range": [
+          151,
+          155
+        ],
+        "area_share": 0.015528855352170894,
+        "grid_cells": 0,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "R_N": 0.0,
+        "R_Pi": 0.2435820895522388
+      },
+      {
+        "label": "M3",
+        "fleet": "1 x 12 MW oil + 3 x 50 MW hydro",
+        "capacity_mw": 162,
+        "cost": 149.0,
+        "T_range": [
+          156,
+          162
+        ],
+        "area_share": 0.050272596045166526,
+        "grid_cells": 1,
+        "chromosome": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "R_N": 0.0,
+        "R_Pi": 0.45218718947368447
+      },
+      {
+        "label": "M4",
+        "fleet": "2 x 50 MW hydro + 1 x 76 MW coal",
+        "capacity_mw": 176,
+        "cost": 158.0,
+        "T_range": [
+          163,
+          176
+        ],
+        "area_share": 0.25307516739377117,
+        "grid_cells": 6,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "R_N": 0.0,
+        "R_Pi": 0.8525768764044944
+      },
+      {
+        "label": "M5",
+        "fleet": "4 x 50 MW hydro",
+        "capacity_mw": 200,
+        "cost": 180.0,
+        "T_range": [
+          177,
+          200
+        ],
+        "area_share": 0.6110584569066504,
+        "grid_cells": 20,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "R_N": 0.5055768473684211,
+        "R_Pi": 0.96412437
+      },
+      {
+        "label": "M6",
+        "fleet": "1 x 50 MW hydro + 1 x 155 MW coal",
+        "capacity_mw": 205,
+        "cost": 180.0,
+        "T_range": [
+          201,
+          205
+        ],
+        "area_share": 0.03279760876687006,
+        "grid_cells": 0,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "R_N": 0.6171428571428571,
+        "R_Pi": 0.9528358208955223
+      },
+      {
+        "label": "M7",
+        "fleet": "3 x 50 MW hydro + 1 x 76 MW coal",
+        "capacity_mw": 226,
+        "cost": 203.0,
+        "T_range": [
+          206,
+          220
+        ],
+        "area_share": 0.03513557908291915,
+        "grid_cells": 2,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "R_N": 0.95089302,
+        "R_Pi": 0.9782345062921348
+      }
+    ]
+  },
+  "C1_eia_2024": {
+    "menu_size": 11,
+    "cost_min": 623.656,
+    "cost_max": 1063.964,
+    "modal_cost_T180": 752.136,
+    "necessity_cost_T220": 1063.964,
+    "designs_on_grid": 8,
+    "designs_missed_by_grid": 3,
+    "missed_area_share": 0.03482104887486635,
+    "baselines": {
+      "crisp": {
+        "fail_share": 0.15622546446581942,
+        "overpay_share": 0.29154261386527247,
+        "max_cost_excess": 0.20601100606744743
+      },
+      "w_only": {
+        "fail_share": 0.15622546446581942,
+        "overpay_share": 0.21977712817679715,
+        "max_cost_excess": 0.10300550303372372
+      },
+      "k_only": {
+        "fail_share": 0.15622546446581947,
+        "overpay_share": 0.21163214264943597,
+        "max_cost_excess": 0.10300550303372372
+      }
+    },
+    "menu": [
+      {
+        "label": "M1",
+        "fleet": "2 x 76 MW coal",
+        "capacity_mw": 152,
+        "cost": 623656.0,
+        "T_range": [
+          148,
+          152
+        ],
+        "area_share": 0.006480869865128108,
+        "grid_cells": 1,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "cost_m": 623.656,
+        "R_N": 0.0,
+        "R_Pi": 0.15042409638554255
+      },
+      {
+        "label": "M2",
+        "fleet": "1 x 155 MW coal",
+        "capacity_mw": 155,
+        "cost": 635965.0,
+        "T_range": [
+          153,
+          155
+        ],
+        "area_share": 0.011179721939494555,
+        "grid_cells": 0,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "cost_m": 635.965,
+        "R_N": 0.0,
+        "R_Pi": 0.2435820895522388
+      },
+      {
+        "label": "M3",
+        "fleet": "2 x 20 MW CT + 2 x 76 MW coal",
+        "capacity_mw": 192,
+        "cost": 687896.0,
+        "T_range": [
+          156,
+          172
+        ],
+        "area_share": 0.20033889217775339,
+        "grid_cells": 5,
+        "chromosome": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "cost_m": 687.896,
+        "R_N": 0.2509432258064517,
+        "R_Pi": 0.9130111500547645
+      },
+      {
+        "label": "M4",
+        "fleet": "2 x 20 MW CT + 1 x 155 MW coal",
+        "capacity_mw": 195,
+        "cost": 700205.0,
+        "T_range": [
+          173,
+          175
+        ],
+        "area_share": 0.07354313686298126,
+        "grid_cells": 1,
+        "chromosome": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "cost_m": 700.205,
+        "R_N": 0.31104000000000004,
+        "R_Pi": 0.9284977927265083
+      },
+      {
+        "label": "M5",
+        "fleet": "4 x 20 MW CT + 2 x 76 MW coal",
+        "capacity_mw": 232,
+        "cost": 752136.0,
+        "T_range": [
+          176,
+          192
+        ],
+        "area_share": 0.5522319132649866,
+        "grid_cells": 19,
+        "chromosome": [
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "cost_m": 752.136,
+        "R_N": 0.8737894335483873,
+        "R_Pi": 0.9668815405914569
+      },
+      {
+        "label": "M6",
+        "fleet": "4 x 20 MW CT + 1 x 155 MW coal",
+        "capacity_mw": 235,
+        "cost": 764445.0,
+        "T_range": [
+          193,
+          195
+        ],
+        "area_share": 0.03948361226339341,
+        "grid_cells": 1,
+        "chromosome": [
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "cost_m": 764.445,
+        "R_N": 0.8965629569620254,
+        "R_Pi": 0.959441597645575
+      },
+      {
+        "label": "M7",
+        "fleet": "1 x 50 MW hydro + 2 x 76 MW coal",
+        "capacity_mw": 202,
+        "cost": 977306.0,
+        "T_range": [
+          196,
+          202
+        ],
+        "area_share": 0.06359325898747646,
+        "grid_cells": 1,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "cost_m": 977.306,
+        "R_N": 0.5475788481675394,
+        "R_Pi": 0.9523002409638553
+      },
+      {
+        "label": "M8",
+        "fleet": "1 x 50 MW hydro + 1 x 155 MW coal",
+        "capacity_mw": 205,
+        "cost": 989615.0,
+        "T_range": [
+          203,
+          205
+        ],
+        "area_share": 0.018013015555867127,
+        "grid_cells": 0,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "cost_m": 989.615,
+        "R_N": 0.6171428571428571,
+        "R_Pi": 0.9528358208955223
+      },
+      {
+        "label": "M9",
+        "fleet": "3 x 20 MW CT + 3 x 76 MW coal",
+        "capacity_mw": 288,
+        "cost": 1031844.0,
+        "T_range": [
+          206,
+          212
+        ],
+        "area_share": 0.026131841939215732,
+        "grid_cells": 1,
+        "chromosome": [
+          0,
+          2,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "cost_m": 1031.844,
+        "R_N": 0.9800011380645162,
+        "R_Pi": 0.9984137996276014
+      },
+      {
+        "label": "M10",
+        "fleet": "3 x 20 MW CT + 1 x 76 MW coal + 1 x 155 MW coal",
+        "capacity_mw": 291,
+        "cost": 1044153.0,
+        "T_range": [
+          213,
+          215
+        ],
+        "area_share": 0.005628311379504672,
+        "grid_cells": 0,
+        "chromosome": [
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        "cost_m": 1044.153,
+        "R_N": 0.9550684678481013,
+        "R_Pi": 0.9599126575572839
+      },
+      {
+        "label": "M11",
+        "fleet": "4 x 20 MW CT + 3 x 76 MW coal",
+        "capacity_mw": 308,
+        "cost": 1063964.0,
+        "T_range": [
+          216,
+          220
+        ],
+        "area_share": 0.0033754257641987464,
+        "grid_cells": 1,
+        "chromosome": [
+          2,
+          2,
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "cost_m": 1063.964,
+        "R_N": 0.9936193660129033,
+        "R_Pi": 0.9989844428354875
+      }
+    ]
+  },
+  "C2_perturbation_1000": {
+    "n_draws": 1000,
+    "seed": 42,
+    "perturbation_range": [
+      0.8,
+      1.2
+    ],
+    "share_with_grid_misses_gt_0": 0.586,
+    "share_with_crisp_fail_gt_0": 1.0,
+    "menu_size": {
+      "min": 4.0,
+      "p25": 7.0,
+      "median": 7.0,
+      "mean": 7.75,
+      "p75": 9.0,
+      "max": 15.0
+    },
+    "cost_min": {
+      "min": 104.2852,
+      "p25": 112.69215,
+      "median": 117.715,
+      "mean": 119.44135990000001,
+      "p75": 124.39195000000001,
+      "max": 149.2719
+    },
+    "cost_max": {
+      "min": 163.4082,
+      "p25": 187.34535,
+      "median": 200.89515,
+      "mean": 201.3900515,
+      "p75": 214.926,
+      "max": 243.2048
+    },
+    "designs_missed_by_grid": {
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 1.0,
+      "mean": 1.209,
+      "p75": 2.0,
+      "max": 4.0
+    },
+    "missed_area_share": {
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.015528855352170894,
+      "mean": 0.018140081097648742,
+      "p75": 0.03279760876687006,
+      "max": 0.056146714824511904
+    },
+    "crisp_fail_share": {
+      "min": 0.03513557634237359,
+      "p25": 0.03513557634237359,
+      "median": 0.05314859310330746,
+      "mean": 0.06841766302832897,
+      "p75": 0.06793318758254722,
+      "max": 0.5000000000000001
+    },
+    "crisp_overpay_share": {
+      "min": 0.06793318758254721,
+      "p25": 0.3210083399839749,
+      "median": 0.3210083399839749,
+      "mean": 0.340097351178816,
+      "p75": 0.3210083399839749,
+      "max": 0.43620137799886155
+    },
+    "w_only_fail_share": {
+      "min": 0.035135576342373666,
+      "p25": 0.035135576342373666,
+      "median": 0.053148593103307544,
+      "mean": 0.05384143792960573,
+      "p75": 0.06793318758254722,
+      "max": 0.24179067521620262
+    },
+    "k_only_fail_share": {
+      "min": 0.0351355763423736,
+      "p25": 0.0351355763423736,
+      "median": 0.05314859310330748,
+      "mean": 0.053900614586451026,
+      "p75": 0.06793318758254727,
+      "max": 0.2510079347742715
+    }
+  }
+}

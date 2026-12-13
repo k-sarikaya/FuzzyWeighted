@@ -131,7 +131,7 @@ def main() -> None:
         rows.append(f"{d['label']} & {fleet_tex} & {d['cost']} & {d['T_range'][0]}--{d['T_range'][1]} & "
                     f"{d['R_N']:.3f} & {d['R_Pi']:.3f} & {100 * d['area_share']:.1f} & {d['grid_cells']} \\\\")
     table = (
-        "\\begin{table}[!htbp]\n\\providecommand{\\revtablecolor}{}\\revtablecolor\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         "\\caption{Design menu of the IEEE RTS-79 fleet: the seven designs of the complete parametric "
         "solution ($\\delta=0.10$), with the necessity and possibility reliabilities $R_N$, $R_\\Pi$ of each "
         "design, the share of the policy square on which it is optimal and the number of the $30$ grid cells "

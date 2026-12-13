@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Compiled solver (rebuilt automatically by src/fuzzy_wkon/cpp_backend.py)
+cpp/exact_solver
+cpp/exact_solver.exe
+cpp/*.exe
+
+# Copyrighted source papers: kept locally, not redistributed
+data/original/*.pdf
+
+# LaTeX build products
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.spl
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.pdf
+!manuscript/manuscript.pdf
+!manuscript/supplementary.pdf
+
+# Submission packages
+submission_package_*/
+*.zip

@@ -102,7 +102,7 @@ def main() -> None:
         f"{f4(r['nec_w_only'])} & {f4(r['nec_k_only'])} & {f4(r['nec_both'])} & "
         f"{f4(r['pos_w_only'])} & {f4(r['pos_k_only'])} & {f4(r['pos_both'])} \\\\" for r in rows)
     table = (
-        "\\begin{table}[!htbp]\n\\providecommand{\\revtablecolor}{}\\revtablecolor\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         "\\caption{Crisp and dual-fuzzy reliability of the same designs (IEEE RTS-79 fleet, designs D1--D7 of "
         "Figure~\\ref{fig:parametric}). ``Crisp'': modal capacities against the modal demand of "
         "$180$~MW. In the necessity cell $(0,0)$ and the optimistic boundary cell $(0,1)$, ``$\\tilde{w}$ only'' "

@@ -71,6 +71,9 @@ the current article or supplement.
 | `baselines_v11.py` | `baselines_v11.json`, `manuscript/table_baselines*.tex` | model baselines: crisp, one-sided fuzzy and probabilistic counterpart, evaluated under the declared rule (Sections 4.2 and 5.3, Supplementary S7) |
 | `nesting_rts_example_v11.py` | `nesting_rts_example_v11.json`, `manuscript/table_nesting_rts_supp.tex` | readings of the nesting table mapped to cells, thresholds and designs on the RTS-79 fleet (no optimization) |
 | `supp_trace_v11.py` | `supp_trace_v11.json` | optimization trace of Supplementary Material S1: Algorithm 1 on the three-subsystem example (independent transcription, exact rationals) |
+| `rts_envelope_bracketing_v14.py` | `rts_envelope_bracketing_v14.json`, `manuscript/table_rts_envelope_v14.tex` | global and cell-wise multiplier envelope bracketing (Proposition 5) and iso-cost Phase 2 on the 30-cell unit-specific RTS-79 experiment (Section 6.5, Supplementary S6.5) |
+| `rts_membership_for_sensitivity_v14.py` | `rts_membership_for_sensitivity_v14.json`, `manuscript/table_rts_mf_for_v14.tex` | five fixed-support membership shapes (confirming Proposition 4) and four FOR scales on IEEE RTS-79 (Section 6.5, Table 10) |
+| `rts_cost_sensitivity_v14.py` | `rts_cost_sensitivity_v14.json`, `manuscript/table_rts_cost_v14.tex`, `manuscript/table_rts_cost_c1_menu_v14.tex` | U.S. EIA (January 2024) capital-cost regime C1 and 1,000-draw ±20% perturbation C2 on IEEE RTS-79 (Section 6.5, Table 11, Supplementary S6.9) |
 
 ## Reproduce
 

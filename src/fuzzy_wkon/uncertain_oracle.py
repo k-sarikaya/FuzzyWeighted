@@ -97,24 +97,131 @@ def reliability_measure(weights: Sequence[UncertainWeight], states: Sequence[flo
 
 
 def verify_example() -> dict[str, object]:
-    """Reproduce Example 2 of Wei et al. (2025), Symmetry 17:908.
+    """Reproduce and audit Example 2 of Wei et al. (2025), Symmetry 17:908.
 
-    Returns the computed partial sums alongside the published ones. The published
-    value at nu = 0.9 is reproduced exactly; the remaining three published sums
-    are not reproducible from the paper's own Tables 3 and 4 by ANY subset of
-    components (verified by exhaustive enumeration over all 2^10 subsets), so we
-    treat them as arithmetic slips in the source. The reported reliability
-    measure RM = 0.6 is reproduced.
+    Computes the component-wise inverse values Phi_i^{-1}(1 - nu) and active
+    partial sums in exact rational arithmetic. At nu = 0.9 the active sum matches
+    8.30; for nu in {0.8, 0.7, 0.6} the published partial sums exceed the exact
+    sums of the tabulated weights by 1.4 * (1 - nu) (reproduced identically if
+    either b_7 = 5.4 or b_10 = 6.0), while the reliability measure RM = 0.6 is
+    unchanged. Also records the 7-step bisection bracket under tolerance 0.01
+    whose midpoint is 153/256 = 0.59765625 (0.5977).
     """
-    states = [0.5, 0.6, 0.7, 0.5, 0.9, 0.9, 0.8, 0.9, 0.7, 0.8]
-    weights = [UncertainWeight("linear", p) for p in
-               [(1, 2.2), (2, 2.5), (2, 2.8), (2, 3), (2, 3.4),
-                (3, 3.6), (3, 4), (3, 4), (3, 4), (3, 4.6)]]
-    published_sums = {0.9: 8.3, 0.8: 15.4, 0.7: 21.64, 0.6: 24.72}
-    computed = {nu: round(_attained(nu, weights, states), 4) for nu in published_sums}
+    from fractions import Fraction
+
+    state_fracs = [Fraction(s) for s in
+                   ("0.5", "0.6", "0.7", "0.5", "0.9", "0.9", "0.8", "0.9", "0.7", "0.8")]
+    param_fracs = [(Fraction(a), Fraction(b)) for a, b in
+                   (("1", "2.2"), ("2", "2.5"), ("2", "2.8"), ("2", "3"), ("2", "3.4"),
+                    ("3", "3.6"), ("3", "4"), ("3", "4"), ("3", "4"), ("3", "4.6"))]
+    nu_fracs = [Fraction("0.9"), Fraction("0.8"), Fraction("0.7"), Fraction("0.6")]
+    pub_fracs = {
+        Fraction("0.9"): Fraction("8.30"),
+        Fraction("0.8"): Fraction("15.40"),
+        Fraction("0.7"): Fraction("21.64"),
+        Fraction("0.6"): Fraction("24.72"),
+    }
+
+    states = [float(v) for v in state_fracs]
+    weights = [UncertainWeight("linear", (float(a), float(b))) for a, b in param_fracs]
+    published_sums = {float(k): float(v) for k, v in pub_fracs.items()}
+
+    computed_exact = {
+        nu: sum(a + (1 - nu) * (b - a)
+                for (a, b), v in zip(param_fracs, state_fracs) if nu <= v)
+        for nu in nu_fracs
+    }
+    computed = {float(nu): float(val) for nu, val in computed_exact.items()}
+    sum_differences = {float(nu): float(pub_fracs[nu] - computed_exact[nu]) for nu in nu_fracs}
+
+    component_terms = []
+    for idx, ((a, b), v) in enumerate(zip(param_fracs, state_fracs), start=1):
+        component_terms.append({
+            "component": idx,
+            "a": float(a),
+            "b": float(b),
+            "v": float(v),
+            "inv_at_1_minus_nu": {float(nu): float(a + (1 - nu) * (b - a)) for nu in nu_fracs},
+            "active": {float(nu): bool(nu <= v) for nu in nu_fracs},
+        })
+
+    # Right-hand limit as nu -> 0.6+ (component 2 with v_2 = 0.6 drops out)
+    nu_jump = Fraction("0.6")
+    right_limit_06 = sum(
+        a + (1 - nu_jump) * (b - a)
+        for (a, b), v in zip(param_fracs, state_fracs) if v > nu_jump
+    )
+
+    # Single upper-endpoint shift (+1.4 on component 7 or component 10)
+    modified_checks = {}
+    for comp_idx, new_b in ((7, Fraction("5.4")), (10, Fraction("6.0"))):
+        mod_params = list(param_fracs)
+        mod_params[comp_idx - 1] = (mod_params[comp_idx - 1][0], new_b)
+        mod_sums = {
+            float(nu): float(sum(a + (1 - nu) * (b - a)
+                                 for (a, b), v in zip(mod_params, state_fracs) if nu <= v))
+            for nu in nu_fracs
+        }
+        mod_right_limit = sum(
+            a + (1 - nu_jump) * (b - a)
+            for (a, b), v in zip(mod_params, state_fracs) if v > nu_jump
+        )
+        mod_weights = [UncertainWeight("linear", (float(a), float(b))) for a, b in mod_params]
+        modified_checks[f"b_{comp_idx}={float(new_b)}"] = {
+            "sums": mod_sums,
+            "matches_published_sums": mod_sums == published_sums,
+            "right_limit_at_0.6": float(mod_right_limit),
+            "computed_RM": round(reliability_measure(mod_weights, states, 24.0), 6),
+        }
+
+    # Subset hits over all 2^10 subsets at the prescribed level p = 1 - nu
+    subset_hits_prescribed: dict[float, int] = {}
+    for nu in nu_fracs:
+        p_level = 1 - nu
+        target = pub_fracs[nu]
+        hits = 0
+        for mask in range(1, 1 << len(param_fracs)):
+            val = sum(
+                param_fracs[i][0] + p_level * (param_fracs[i][1] - param_fracs[i][0])
+                for i in range(len(param_fracs)) if (mask >> i) & 1
+            )
+            if val == target:
+                hits += 1
+        subset_hits_prescribed[float(nu)] = hits
+
+    # Bisection on [0, 1] with bracket-width tolerance 0.01
+    low_b, high_b = Fraction(0), Fraction(1)
+    steps_b = 0
+    while high_b - low_b >= Fraction(1, 100):
+        steps_b += 1
+        mid_b = (low_b + high_b) / 2
+        att_mid = sum(
+            a + (1 - mid_b) * (b - a)
+            for (a, b), v in zip(param_fracs, state_fracs) if mid_b <= v
+        )
+        if att_mid >= 24:
+            low_b = mid_b
+        else:
+            high_b = mid_b
+    midpoint_b = (low_b + high_b) / 2
+
     return {
         "published_sums": published_sums,
         "computed_sums": computed,
+        "sum_differences": sum_differences,
+        "right_limit_at_0.6": float(right_limit_06),
+        "subset_hits_prescribed_level": subset_hits_prescribed,
+        "modified_upper_bound_check": modified_checks,
+        "bisection_tol_0.01": {
+            "steps": steps_b,
+            "low": float(low_b),
+            "high": float(high_b),
+            "width": float(high_b - low_b),
+            "midpoint_exact": f"{midpoint_b.numerator}/{midpoint_b.denominator}",
+            "midpoint_float": float(midpoint_b),
+            "midpoint_round4": round(float(midpoint_b), 4),
+        },
+        "component_terms": component_terms,
         "published_RM_traverse": 0.6,
         "published_RM_bisection": 0.5977,
         "computed_RM": reliability_measure(weights, states, 24.0),

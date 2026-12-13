@@ -153,14 +153,26 @@ class TestManuscriptArtifactConsistency(unittest.TestCase):
 
         # Confirm the audit checks (vi)-(ix), now in Supplementary S2
         self.assertIn("Nine checks are applied", self.supp)
-        self.assertIn("reproducing the step-wise sums and $RM=0.60$", self.supp)
+        self.assertIn("auditing the component-wise partial sums and reproducing $RM=0.60$", self.supp)
         self.assertIn(r"Theorem~\ref*{M-thm:rel_bound} is audited over $20{,}000$ random prefix--completion pairs", self.supp)
         self.assertIn("Arm-U uncertain-measure bound admissibility is audited over $20{,}000$", self.supp)
         self.assertNotIn("\\appendix", self.tex)
 
-        # Confirm Table 1 exact optimization and fuzzy threshold consistency
-        self.assertIn(r"$\tilde{k}$ Fuzzy & No & No & No & No & No & No & No & \textbf{Yes}\\", self.tex)
-        self.assertIn(r"Design task & Eval. & Eval. & Eval. & \shortstack{Heuristic\\opt.} & Eval. & \shortstack{Heuristic\\opt.} & Eval. & \shortstack{\textbf{Exact}\\\textbf{opt.}}\\", self.tex)
+        # Confirm v14 Table 1 (Literature review with pros/cons), Research gaps, and new Propositions
+        self.assertIn(r"\label{tab:lit_position}", self.tex)
+        self.assertIn(r"\label{sec:gaps}", self.tex)
+        self.assertIn("SunZhangZhao2022", self.tex)
+        self.assertIn("BishtSingh2025", self.tex)
+        self.assertIn("SoltaniSadjadi2014", self.tex)
+        self.assertIn(r"\stmt{proposition}{prop:shape_inv}{Proposition}", self.tex)
+        self.assertIn(r"\stmt{proposition}{prop:envelope}{Proposition}", self.tex)
+        self.assertIn("Scope of the common-spread assumption and heterogeneous bracketing", self.tex)
+        self.assertIn(r"\label{tab:managerial_matrix}", self.tex)
+        self.assertIn(r"\input{table_rts_mf_for_v14.tex}", self.tex)
+        self.assertIn(r"\input{table_rts_cost_v14.tex}", self.tex)
+        self.assertIn(r"\input{table_rts_envelope_v14.tex}", self.supp)
+        self.assertIn(r"\input{table_rts_cost_c1_menu_v14.tex}", self.supp)
+        self.assertIn("Claude Opus 5.5 (Anthropic), accessed through claude.ai", self.tex)
 
     def test_v7_industrial_case_study_artifacts(self):
         """Verify v7 manuscript incorporates IEEE RTS-79 case study, delta sensitivity, and citations."""
@@ -169,7 +181,7 @@ class TestManuscriptArtifactConsistency(unittest.TestCase):
             self.assertIn(r"fig_delta_sensitivity.pdf", self.supp)
             self.assertIn("IEEERTS1979", self.tex)
             self.assertIn("Instance and protocol", self.tex)
-            self.assertIn("Robustness to the spread model and the target", self.tex)
+            self.assertIn("Robustness to spreads, membership shape, reliability and capital costs", self.tex)
 
             # Confirm JSON artifact exists and has 30 rows
             self.assertTrue(POWER_RTS_JSON_PATH.exists(), "benchmark_power_rts.json missing")

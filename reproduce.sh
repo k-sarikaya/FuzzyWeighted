@@ -23,6 +23,9 @@ if [[ "${1:-}" == "--full" ]]; then
   run rts_rtarget_sensitivity_v9.py
   run rts_unit_specific_matched_v9.py
   run rts_true_frontier_v9.py
+  run rts_envelope_bracketing_v14.py
+  run rts_membership_for_sensitivity_v14.py
+  run rts_cost_sensitivity_v14.py
 fi
 for s in verify_fyffe_original.py verify_unit_specific_bruteforce_v8.py verify_fyffe_provenance_v6.py run_measure_family.py run_audits_v6.py \
          run_power_rts_campaign_v7.py run_delta_sensitivity_v7.py generate_figures_v6.py \

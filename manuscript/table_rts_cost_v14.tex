@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\ifmarked\color{blue}\fi
+\centering
+\caption{\rev{Sensitivity of the IEEE RTS-79 parametric solution and model baselines to the capital-cost structure: baseline illustrative costs (C0), U.S.\ EIA (January 2024, Table~1-2, 2023\,USD) reference-plant overnight capital costs applied linearly per kW with oil-steam ratios anchored to C0 (C1), and $1{,}000$ independent uniform $[0.8,1.2]$ class-level perturbations of C0 (C2; menu size and grid misses reported as median [interquartile range, IQR], remaining columns as medians).}}
+\label{tab:rts_cost_sensitivity}
+\footnotesize
+\begin{tabular}{lcccccc}
+\hline
+Cost regime & Menu & Cost range & Grid misses (area) & Crisp fail / overpay & $\tilde{w}$-only fail & $\tilde{k}$-only fail\\
+\hline
+C0 (Baseline) & 7 & \$130--203\,M & 2 (4.8\%) & 6.8\% / 32.1\% & 6.8\% & 6.8\% \\
+C1 (EIA 2024) & 11 & \$623.7--1{,}064.0\,M & 3 (3.5\%) & 15.6\% / 29.2\% & 15.6\% & 15.6\% \\
+C2 ($\pm 20\%$, $1{,}000$ draws) & 7 [7--9] & \$118--201\,M & 1 [0--2] (1.6\%) & 5.3\% / 32.1\% & 5.3\% & 5.3\% \\
+\hline
+\end{tabular}
+\end{table}
