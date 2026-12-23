@@ -1,0 +1,1321 @@
+{
+  "description": "Envelope bracketing for unit-specific spreads on IEEE RTS-79 (30-cell grid)",
+  "unit_spreads": {
+    "12": [
+      0.05,
+      0.02
+    ],
+    "20": [
+      0.15,
+      0.05
+    ],
+    "50": [
+      0.1,
+      0.0
+    ],
+    "76": [
+      0.05,
+      0.02
+    ],
+    "100": [
+      0.05,
+      0.02
+    ],
+    "155": [
+      0.05,
+      0.02
+    ]
+  },
+  "global_spread_bounds": {
+    "pessimistic_dl_dr": [
+      0.15,
+      0.0
+    ],
+    "optimistic_dl_dr": [
+      0.05,
+      0.05
+    ]
+  },
+  "summary": {
+    "total_cells": 30,
+    "cost_certified_global_spread_envelope": 22,
+    "cost_certified_cellwise_multiplier_envelope": 23,
+    "open_cells_requiring_unreduced_phase1": 7,
+    "unique_scalar_thresholds_solved": 35,
+    "envelope_and_isocost_phase2_wall_s": 268.9042,
+    "archived_unreduced_total_s": 1362.71,
+    "archived_unreduced_open_cells_only_s": 242.01,
+    "design_changes_at_equal_certified_cost": [
+      {
+        "alpha": 0.5,
+        "gamma": 0.0,
+        "certified_cost": 180,
+        "T_low": 194,
+        "T_high": 205,
+        "envelope_low_design": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "envelope_high_design": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "heterogeneous_design": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "common_spread_design": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "iso_cost_designs_checked": 73
+      }
+    ]
+  },
+  "open_cells": [
+    {
+      "alpha": 0.0,
+      "gamma": 0.0,
+      "T_low": 209,
+      "T_high": 233,
+      "Z_low": 203,
+      "Z_high": 231,
+      "Z_het": 203,
+      "unreduced_runtime_s": 0.159
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 0.3,
+      "T_low": 193,
+      "T_high": 206,
+      "Z_low": 180,
+      "Z_high": 203,
+      "Z_het": 180,
+      "unreduced_runtime_s": 3.819
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 0.7,
+      "T_low": 173,
+      "T_high": 179,
+      "Z_low": 158,
+      "Z_high": 180,
+      "Z_het": 158,
+      "unreduced_runtime_s": 1.434
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 1.0,
+      "T_low": 155,
+      "T_high": 162,
+      "Z_low": 135,
+      "Z_high": 149,
+      "Z_het": 149,
+      "unreduced_runtime_s": 0.164
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 0.0,
+      "T_low": 200,
+      "T_high": 216,
+      "Z_low": 180,
+      "Z_high": 203,
+      "Z_het": 180,
+      "unreduced_runtime_s": 0.106
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 0.7,
+      "T_low": 176,
+      "T_high": 179,
+      "Z_low": 158,
+      "Z_high": 180,
+      "Z_het": 180,
+      "unreduced_runtime_s": 233.621
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 1.0,
+      "T_low": 162,
+      "T_high": 168,
+      "Z_low": 149,
+      "Z_high": 158,
+      "Z_het": 158,
+      "unreduced_runtime_s": 2.707
+    }
+  ],
+  "cells": [
+    {
+      "alpha": 0.0,
+      "gamma": 0.0,
+      "spread_envelope": {
+        "T_low": 209,
+        "T_high": 233,
+        "Z_low": 203,
+        "Z_high": 231,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 0.85,
+        "m_max": 0.95,
+        "T_low": 209,
+        "T_high": 233,
+        "Z_low": 203,
+        "Z_high": 231,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 203,
+        "chromosome": [
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.15860295295715332
+      }
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 0.3,
+      "spread_envelope": {
+        "T_low": 192,
+        "T_high": 210,
+        "Z_low": 180,
+        "Z_high": 203,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 0.91,
+        "m_max": 0.971,
+        "T_low": 193,
+        "T_high": 206,
+        "Z_low": 180,
+        "Z_high": 203,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "unreduced_runtime_s": 3.8191192150115967
+      }
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 0.5,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 195,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.95,
+        "m_max": 0.985,
+        "T_low": 183,
+        "T_high": 190,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 1.6366801261901855
+      }
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 0.7,
+      "spread_envelope": {
+        "T_low": 170,
+        "T_high": 181,
+        "Z_low": 158,
+        "Z_high": 180,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 0.97,
+        "m_max": 0.999,
+        "T_low": 173,
+        "T_high": 179,
+        "Z_low": 158,
+        "Z_high": 180,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 158,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 1.4337589740753174
+      }
+    },
+    {
+      "alpha": 0.0,
+      "gamma": 1.0,
+      "spread_envelope": {
+        "T_low": 155,
+        "T_high": 162,
+        "Z_low": 135,
+        "Z_high": 149,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.05,
+        "T_low": 155,
+        "T_high": 162,
+        "Z_low": 135,
+        "Z_high": 149,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 149,
+        "chromosome": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.16426730155944824
+      }
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 0.0,
+      "spread_envelope": {
+        "T_low": 200,
+        "T_high": 216,
+        "Z_low": 180,
+        "Z_high": 203,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 0.895,
+        "m_max": 0.965,
+        "T_low": 200,
+        "T_high": 216,
+        "Z_low": 180,
+        "Z_high": 203,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "unreduced_runtime_s": 0.1060938835144043
+      }
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 0.3,
+      "spread_envelope": {
+        "T_low": 188,
+        "T_high": 200,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.937,
+        "m_max": 0.9797,
+        "T_low": 189,
+        "T_high": 198,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 110.52352237701416
+      }
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 0.5,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 190,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.965,
+        "m_max": 0.9895,
+        "T_low": 182,
+        "T_high": 187,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 27.1998188495636
+      }
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 0.7,
+      "spread_envelope": {
+        "T_low": 173,
+        "T_high": 181,
+        "Z_low": 158,
+        "Z_high": 180,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 0.979,
+        "m_max": 0.9993,
+        "T_low": 176,
+        "T_high": 179,
+        "Z_low": 158,
+        "Z_high": 180,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 233.62132501602173
+      }
+    },
+    {
+      "alpha": 0.3,
+      "gamma": 1.0,
+      "spread_envelope": {
+        "T_low": 162,
+        "T_high": 168,
+        "Z_low": 149,
+        "Z_high": 158,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.035,
+        "T_low": 162,
+        "T_high": 168,
+        "Z_low": 149,
+        "Z_high": 158,
+        "cost_certified": false,
+        "iso_cost_candidates": 0,
+        "phase2_recovers_exact": null
+      },
+      "heterogeneous_optimum": {
+        "cost": 158,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 2.7066006660461426
+      }
+    },
+    {
+      "alpha": 0.5,
+      "gamma": 0.0,
+      "spread_envelope": {
+        "T_low": 194,
+        "T_high": 205,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.925,
+        "m_max": 0.975,
+        "T_low": 194,
+        "T_high": 205,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.06635785102844238
+      }
+    },
+    {
+      "alpha": 0.5,
+      "gamma": 0.3,
+      "spread_envelope": {
+        "T_low": 186,
+        "T_high": 194,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.955,
+        "m_max": 0.9855,
+        "T_low": 187,
+        "T_high": 193,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 20.849021673202515
+      }
+    },
+    {
+      "alpha": 0.5,
+      "gamma": 0.5,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 188,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.975,
+        "m_max": 0.9925,
+        "T_low": 182,
+        "T_high": 185,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 4.022157907485962
+      }
+    },
+    {
+      "alpha": 0.5,
+      "gamma": 0.7,
+      "spread_envelope": {
+        "T_low": 175,
+        "T_high": 181,
+        "Z_low": 158,
+        "Z_high": 180,
+        "cost_certified": false
+      },
+      "multiplier_envelope": {
+        "m_min": 0.985,
+        "m_max": 0.9995,
+        "T_low": 177,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 32.951592206954956
+      }
+    },
+    {
+      "alpha": 0.5,
+      "gamma": 1.0,
+      "spread_envelope": {
+        "T_low": 167,
+        "T_high": 171,
+        "Z_low": 158,
+        "Z_high": 158,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.025,
+        "T_low": 167,
+        "T_high": 171,
+        "Z_low": 158,
+        "Z_high": 158,
+        "cost_certified": true,
+        "iso_cost_candidates": 36,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 158,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.22956538200378418
+      }
+    },
+    {
+      "alpha": 0.7,
+      "gamma": 0.0,
+      "spread_envelope": {
+        "T_low": 189,
+        "T_high": 195,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.955,
+        "m_max": 0.985,
+        "T_low": 189,
+        "T_high": 195,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 1.1369197368621826
+      }
+    },
+    {
+      "alpha": 0.7,
+      "gamma": 0.3,
+      "spread_envelope": {
+        "T_low": 184,
+        "T_high": 189,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.973,
+        "m_max": 0.9913,
+        "T_low": 184,
+        "T_high": 188,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 181.82751393318176
+      }
+    },
+    {
+      "alpha": 0.7,
+      "gamma": 0.5,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 185,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.985,
+        "m_max": 0.9955,
+        "T_low": 181,
+        "T_high": 183,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 30.926189184188843
+      }
+    },
+    {
+      "alpha": 0.7,
+      "gamma": 0.7,
+      "spread_envelope": {
+        "T_low": 177,
+        "T_high": 181,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.991,
+        "m_max": 0.9997,
+        "T_low": 178,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 220.8730709552765
+      }
+    },
+    {
+      "alpha": 0.7,
+      "gamma": 1.0,
+      "spread_envelope": {
+        "T_low": 173,
+        "T_high": 175,
+        "Z_low": 158,
+        "Z_high": 158,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.015,
+        "T_low": 173,
+        "T_high": 175,
+        "Z_low": 158,
+        "Z_high": 158,
+        "cost_certified": true,
+        "iso_cost_candidates": 36,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 158,
+        "chromosome": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.8500895500183105
+      }
+    },
+    {
+      "alpha": 0.9,
+      "gamma": 0.0,
+      "spread_envelope": {
+        "T_low": 183,
+        "T_high": 185,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.985,
+        "m_max": 0.995,
+        "T_low": 183,
+        "T_high": 185,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 1.899937629699707
+      }
+    },
+    {
+      "alpha": 0.9,
+      "gamma": 0.3,
+      "spread_envelope": {
+        "T_low": 182,
+        "T_high": 183,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.991,
+        "m_max": 0.9971,
+        "T_low": 182,
+        "T_high": 183,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 221.70296573638916
+      }
+    },
+    {
+      "alpha": 0.9,
+      "gamma": 0.5,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 182,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.995,
+        "m_max": 0.9985,
+        "T_low": 181,
+        "T_high": 181,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 30.40658164024353
+      }
+    },
+    {
+      "alpha": 0.9,
+      "gamma": 0.7,
+      "spread_envelope": {
+        "T_low": 179,
+        "T_high": 181,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 0.997,
+        "m_max": 0.9999,
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 225.50776362419128
+      }
+    },
+    {
+      "alpha": 0.9,
+      "gamma": 1.0,
+      "spread_envelope": {
+        "T_low": 178,
+        "T_high": 179,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.005,
+        "T_low": 178,
+        "T_high": 179,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 8.038660764694214
+      }
+    },
+    {
+      "alpha": 1.0,
+      "gamma": 0.0,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.0,
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.008653402328491211
+      }
+    },
+    {
+      "alpha": 1.0,
+      "gamma": 0.3,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.0,
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.00853729248046875
+      }
+    },
+    {
+      "alpha": 1.0,
+      "gamma": 0.5,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.0,
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.011719226837158203
+      }
+    },
+    {
+      "alpha": 1.0,
+      "gamma": 0.7,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.0,
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.016492366790771484
+      }
+    },
+    {
+      "alpha": 1.0,
+      "gamma": 1.0,
+      "spread_envelope": {
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true
+      },
+      "multiplier_envelope": {
+        "m_min": 1.0,
+        "m_max": 1.0,
+        "T_low": 180,
+        "T_high": 180,
+        "Z_low": 180,
+        "Z_high": 180,
+        "cost_certified": true,
+        "iso_cost_candidates": 73,
+        "phase2_recovers_exact": true
+      },
+      "heterogeneous_optimum": {
+        "cost": 180,
+        "chromosome": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unreduced_runtime_s": 0.008323431015014648
+      }
+    }
+  ]
+}

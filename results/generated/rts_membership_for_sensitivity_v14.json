@@ -1,0 +1,1347 @@
+{
+  "description": "Membership-function shape invariance/sensitivity and component FOR sensitivity on IEEE RTS-79",
+  "elapsed_seconds": 95.312,
+  "shapes": [
+    {
+      "shape": "tfn",
+      "title": "Triangular (baseline)",
+      "kappa_range": [
+        147.2727,
+        220.0
+      ],
+      "T_range": [
+        148,
+        220
+      ],
+      "num_thresholds": 73,
+      "menu_size": 7,
+      "same_menu_as_tfn": true,
+      "alpha_1_thresholds": [
+        180
+      ],
+      "alpha_1_is_crisp": true,
+      "designs_on_grid": 5,
+      "designs_missed_by_grid": 2,
+      "missed_design_labels": [
+        "D2",
+        "D6"
+      ],
+      "missed_area_share": 0.04832646411904096,
+      "crisp_fail_share": 0.0679335,
+      "crisp_overpay_share": 0.3210135,
+      "designs": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "area_share": 0.00213173645245177,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.086400864
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "area_share": 0.015528855352170898,
+          "grid_cells": 0,
+          "R_N": 0.0,
+          "R_Pi": 0.2435808
+        },
+        {
+          "label": "D3",
+          "cost": 149,
+          "area_share": 0.05027259604516654,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.4521879578205
+        },
+        {
+          "label": "D4",
+          "cost": 158,
+          "area_share": 0.2530751673937711,
+          "grid_cells": 6,
+          "R_N": 0.0,
+          "R_Pi": 0.8525764447199999
+        },
+        {
+          "label": "D5",
+          "cost": 180,
+          "area_share": 0.6110584569066504,
+          "grid_cells": 20,
+          "R_N": 0.50557608900315,
+          "R_Pi": 0.9641244052836
+        },
+        {
+          "label": "D6",
+          "cost": 180,
+          "area_share": 0.03279760876687006,
+          "grid_cells": 0,
+          "R_N": 0.61714224,
+          "R_Pi": 0.9528358079999999
+        },
+        {
+          "label": "D7",
+          "cost": 203,
+          "area_share": 0.03513557908291915,
+          "grid_cells": 2,
+          "R_N": 0.95089302,
+          "R_Pi": 0.9782345109834
+        }
+      ]
+    },
+    {
+      "shape": "trfn_03",
+      "title": "Trapezoidal ($\\pm 3\\%$ core, $\\pm 10\\%$ support)",
+      "kappa_range": [
+        147.2727,
+        220.0
+      ],
+      "T_range": [
+        148,
+        220
+      ],
+      "num_thresholds": 73,
+      "menu_size": 7,
+      "same_menu_as_tfn": true,
+      "alpha_1_thresholds": [
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "alpha_1_is_crisp": false,
+      "designs_on_grid": 6,
+      "designs_missed_by_grid": 1,
+      "missed_design_labels": [
+        "D6"
+      ],
+      "missed_area_share": 0.046853726810323945,
+      "crisp_fail_share": 0.097048,
+      "crisp_overpay_share": 0.4033745,
+      "designs": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "area_share": 0.0030453377894657995,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.123428448
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "area_share": 0.022184079074278794,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.347976
+        },
+        {
+          "label": "D3",
+          "cost": 149,
+          "area_share": 0.07181799434914732,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.6459800523264
+        },
+        {
+          "label": "D4",
+          "cost": 158,
+          "area_share": 0.30632555794274413,
+          "grid_cells": 9,
+          "R_N": 0.0,
+          "R_Pi": 0.960498
+        },
+        {
+          "label": "D5",
+          "cost": 180,
+          "area_share": 0.49957961963147207,
+          "grid_cells": 15,
+          "R_N": 0.3105702959931,
+          "R_Pi": 0.9656365192452
+        },
+        {
+          "label": "D6",
+          "cost": 180,
+          "area_share": 0.046853726810323945,
+          "grid_cells": 0,
+          "R_N": 0.47431612799999995,
+          "R_Pi": 0.95387976
+        },
+        {
+          "label": "D7",
+          "cost": 203,
+          "area_share": 0.05019368440256796,
+          "grid_cells": 3,
+          "R_N": 0.95089302,
+          "R_Pi": 0.9822282146226
+        }
+      ]
+    },
+    {
+      "shape": "trfn_05",
+      "title": "Trapezoidal ($\\pm 5\\%$ core, $\\pm 10\\%$ support)",
+      "kappa_range": [
+        147.2727,
+        220.0
+      ],
+      "T_range": [
+        148,
+        220
+      ],
+      "num_thresholds": 73,
+      "menu_size": 7,
+      "same_menu_as_tfn": true,
+      "alpha_1_thresholds": [
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "alpha_1_is_crisp": false,
+      "designs_on_grid": 7,
+      "designs_missed_by_grid": 0,
+      "missed_design_labels": [],
+      "missed_area_share": 0.0,
+      "crisp_fail_share": 0.1358675,
+      "crisp_overpay_share": 0.422121,
+      "designs": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "area_share": 0.004263472904754391,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.172801728
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "area_share": 0.0310577107043396,
+          "grid_cells": 2,
+          "R_N": 0.0,
+          "R_Pi": 0.4871664
+        },
+        {
+          "label": "D3",
+          "cost": 149,
+          "area_share": 0.10054519208941123,
+          "grid_cells": 2,
+          "R_N": 0.0,
+          "R_Pi": 0.9043759156410001
+        },
+        {
+          "label": "D4",
+          "cost": 158,
+          "area_share": 0.2862519186206898,
+          "grid_cells": 7,
+          "R_N": 0.0,
+          "R_Pi": 0.960498
+        },
+        {
+          "label": "D5",
+          "cost": 180,
+          "area_share": 0.4420153299822997,
+          "grid_cells": 13,
+          "R_N": 0.050556168006299994,
+          "R_Pi": 0.9676528005672
+        },
+        {
+          "label": "D6",
+          "cost": 180,
+          "area_share": 0.06559521753336275,
+          "grid_cells": 1,
+          "R_N": 0.28388448,
+          "R_Pi": 0.955271664
+        },
+        {
+          "label": "D7",
+          "cost": 203,
+          "area_share": 0.07027115816514247,
+          "grid_cells": 4,
+          "R_N": 0.95089302,
+          "R_Pi": 0.9832363552836
+        }
+      ]
+    },
+    {
+      "shape": "power_05",
+      "title": "Nonlinear ($\\alpha^q$, $q=0.5$)",
+      "kappa_range": [
+        147.2727,
+        220.0
+      ],
+      "T_range": [
+        148,
+        220
+      ],
+      "num_thresholds": 73,
+      "menu_size": 7,
+      "same_menu_as_tfn": true,
+      "alpha_1_thresholds": [
+        180
+      ],
+      "alpha_1_is_crisp": true,
+      "designs_on_grid": 4,
+      "designs_missed_by_grid": 3,
+      "missed_design_labels": [
+        "D2",
+        "D3",
+        "D6"
+      ],
+      "missed_area_share": 0.03843110415316549,
+      "crisp_fail_share": 0.0236755,
+      "crisp_overpay_share": 0.24806,
+      "designs": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "area_share": 0.00013124119300761525,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.007855056
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "area_share": 0.003000144881447893,
+          "grid_cells": 0,
+          "R_N": 0.0,
+          "R_Pi": 0.0618048
+        },
+        {
+          "label": "D3",
+          "cost": 149,
+          "area_share": 0.020546623793436164,
+          "grid_cells": 0,
+          "R_N": 0.0,
+          "R_Pi": 0.2135170117872
+        },
+        {
+          "label": "D4",
+          "cost": 158,
+          "area_share": 0.22438591683545162,
+          "grid_cells": 6,
+          "R_N": 0.0,
+          "R_Pi": 0.75678117669
+        },
+        {
+          "label": "D5",
+          "cost": 180,
+          "area_share": 0.728258063428765,
+          "grid_cells": 22,
+          "R_N": 0.74506228025625,
+          "R_Pi": 0.9609167908494
+        },
+        {
+          "label": "D6",
+          "cost": 180,
+          "area_share": 0.014884335478281427,
+          "grid_cells": 0,
+          "R_N": 0.833543568,
+          "R_Pi": 0.9510180479999999
+        },
+        {
+          "label": "D7",
+          "cost": 203,
+          "area_share": 0.008793674389610243,
+          "grid_cells": 1,
+          "R_N": 0.95089302,
+          "R_Pi": 0.9737568457254
+        }
+      ]
+    },
+    {
+      "shape": "power_20",
+      "title": "Nonlinear ($\\alpha^q$, $q=2.0$)",
+      "kappa_range": [
+        147.2727,
+        220.0
+      ],
+      "T_range": [
+        148,
+        220
+      ],
+      "num_thresholds": 73,
+      "menu_size": 7,
+      "same_menu_as_tfn": true,
+      "alpha_1_thresholds": [
+        180
+      ],
+      "alpha_1_is_crisp": true,
+      "designs_on_grid": 5,
+      "designs_missed_by_grid": 2,
+      "missed_design_labels": [
+        "D3",
+        "D6"
+      ],
+      "missed_area_share": 0.12369121079315598,
+      "crisp_fail_share": 0.1218645,
+      "crisp_overpay_share": 0.3723835,
+      "designs": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "area_share": 0.009309648717386883,
+          "grid_cells": 2,
+          "R_N": 0.0,
+          "R_Pi": 0.28655510399999995
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "area_share": 0.035730009232845486,
+          "grid_cells": 1,
+          "R_N": 0.0,
+          "R_Pi": 0.4835712
+        },
+        {
+          "label": "D3",
+          "cost": 149,
+          "area_share": 0.07681610733008007,
+          "grid_cells": 0,
+          "R_N": 0.0,
+          "R_Pi": 0.6602984635797
+        },
+        {
+          "label": "D4",
+          "cost": 158,
+          "area_share": 0.2505198686882764,
+          "grid_cells": 6,
+          "R_N": 0.0,
+          "R_Pi": 0.90492838821
+        },
+        {
+          "label": "D5",
+          "cost": 180,
+          "area_share": 0.5057686007510988,
+          "grid_cells": 18,
+          "R_N": 0.29947060909754997,
+          "R_Pi": 0.9722982040596
+        },
+        {
+          "label": "D6",
+          "cost": 180,
+          "area_share": 0.04687510346307591,
+          "grid_cells": 0,
+          "R_N": 0.38761588799999996,
+          "R_Pi": 0.955235712
+        },
+        {
+          "label": "D7",
+          "cost": 203,
+          "area_share": 0.07498066181723652,
+          "grid_cells": 3,
+          "R_N": 0.95089302,
+          "R_Pi": 0.9838919686761001
+        }
+      ]
+    }
+  ],
+  "for_multipliers": [
+    {
+      "for_multiplier": 0.5,
+      "feasible_thresholds": 73,
+      "total_thresholds": 73,
+      "feasible_square_share": 1.0,
+      "menu_size": 12,
+      "cost_min": 130,
+      "cost_max": 198,
+      "modal_cost_T180": 167,
+      "necessity_cost_T220": 198,
+      "designs_on_grid": 9,
+      "designs_missed_by_grid": 3,
+      "missed_area_share_of_square": 0.05614671482451191,
+      "crisp_fail_share": 0.2254285,
+      "crisp_overpay_share": 0.4362055,
+      "w_only_fail_share": 0.187916,
+      "k_only_fail_share": 0.195792,
+      "menu": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "T_min": 148,
+          "T_max": 150,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "T_min": 151,
+          "T_max": 155,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D3",
+          "cost": 144,
+          "T_min": 156,
+          "T_max": 162,
+          "chromosome": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "D4",
+          "cost": 149,
+          "T_min": 163,
+          "T_max": 167,
+          "chromosome": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D5",
+          "cost": 153,
+          "T_min": 168,
+          "T_max": 176,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "D6",
+          "cost": 163,
+          "T_min": 177,
+          "T_max": 179,
+          "chromosome": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D7",
+          "cost": 167,
+          "T_min": 180,
+          "T_max": 188,
+          "chromosome": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "D8",
+          "cost": 170,
+          "T_min": 189,
+          "T_max": 200,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "D9",
+          "cost": 180,
+          "T_min": 201,
+          "T_max": 205,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D10",
+          "cost": 184,
+          "T_min": 206,
+          "T_max": 212,
+          "chromosome": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "D11",
+          "cost": 194,
+          "T_min": 213,
+          "T_max": 217,
+          "chromosome": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D12",
+          "cost": 198,
+          "T_min": 218,
+          "T_max": 220,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "for_multiplier": 1.0,
+      "feasible_thresholds": 73,
+      "total_thresholds": 73,
+      "feasible_square_share": 1.0,
+      "menu_size": 7,
+      "cost_min": 130,
+      "cost_max": 203,
+      "modal_cost_T180": 180,
+      "necessity_cost_T220": 203,
+      "designs_on_grid": 5,
+      "designs_missed_by_grid": 2,
+      "missed_area_share_of_square": 0.04832646411904096,
+      "crisp_fail_share": 0.0679335,
+      "crisp_overpay_share": 0.3210135,
+      "w_only_fail_share": 0.0679335,
+      "k_only_fail_share": 0.0679335,
+      "menu": [
+        {
+          "label": "D1",
+          "cost": 130,
+          "T_min": 148,
+          "T_max": 150,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "D2",
+          "cost": 135,
+          "T_min": 151,
+          "T_max": 155,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D3",
+          "cost": 149,
+          "T_min": 156,
+          "T_max": 162,
+          "chromosome": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D4",
+          "cost": 158,
+          "T_min": 163,
+          "T_max": 176,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D5",
+          "cost": 180,
+          "T_min": 177,
+          "T_max": 200,
+          "chromosome": [
+            0,
+            0,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D6",
+          "cost": 180,
+          "T_min": 201,
+          "T_max": 205,
+          "chromosome": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "D7",
+          "cost": 203,
+          "T_min": 206,
+          "T_max": 220,
+          "chromosome": [
+            0,
+            0,
+            2,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "for_multiplier": 1.5,
+      "feasible_thresholds": 73,
+      "total_thresholds": 73,
+      "feasible_square_share": 1.0,
+      "menu_size": 14,
+      "cost_min": 135,
+      "cost_max": 248,
+      "modal_cost_T180": 212,
+      "necessity_cost_T220": 248,
+      "designs_on_grid": 12,
+      "designs_missed_by_grid": 2,
+      "missed_area_share_of_square": 0.039527346289244404,
+      "crisp_fail_share": 0.392371,
+      "crisp_overpay_share": 0.391486,
+      "w_only_fail_share": 0.3384685,
+      "k_only_fail_share": 0.33981,
+      "menu": [
+        {
+          "label": "D1",
+          "cost": 135,
+          "T_min": 148,
+          "T_max": 150,
+          "chromosome": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D2",
+          "cost": 163,
+          "T_min": 151,
+          "T_max": 162,
+          "chromosome": [
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D3",
+          "cost": 189,
+          "T_min": 163,
+          "T_max": 170,
+          "chromosome": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D4",
+          "cost": 203,
+          "T_min": 171,
+          "T_max": 176,
+          "chromosome": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D5",
+          "cost": 208,
+          "T_min": 177,
+          "T_max": 178,
+          "chromosome": [
+            1,
+            2,
+            2,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D6",
+          "cost": 212,
+          "T_min": 179,
+          "T_max": 182,
+          "chromosome": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D7",
+          "cost": 212,
+          "T_min": 183,
+          "T_max": 186,
+          "chromosome": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D8",
+          "cost": 216,
+          "T_min": 187,
+          "T_max": 190,
+          "chromosome": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D9",
+          "cost": 221,
+          "T_min": 191,
+          "T_max": 196,
+          "chromosome": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D10",
+          "cost": 226,
+          "T_min": 197,
+          "T_max": 198,
+          "chromosome": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D11",
+          "cost": 231,
+          "T_min": 199,
+          "T_max": 200,
+          "chromosome": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D12",
+          "cost": 235,
+          "T_min": 201,
+          "T_max": 208,
+          "chromosome": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D13",
+          "cost": 239,
+          "T_min": 209,
+          "T_max": 216,
+          "chromosome": [
+            0,
+            2,
+            2,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D14",
+          "cost": 248,
+          "T_min": 217,
+          "T_max": 220,
+          "chromosome": [
+            0,
+            0,
+            2,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "for_multiplier": 2.0,
+      "feasible_thresholds": 73,
+      "total_thresholds": 73,
+      "feasible_square_share": 1.0,
+      "menu_size": 10,
+      "cost_min": 180,
+      "cost_max": 248,
+      "modal_cost_T180": 212,
+      "necessity_cost_T220": 248,
+      "designs_on_grid": 8,
+      "designs_missed_by_grid": 2,
+      "missed_area_share_of_square": 0.02246710098609103,
+      "crisp_fail_share": 0.392371,
+      "crisp_overpay_share": 0.3210135,
+      "w_only_fail_share": 0.256713,
+      "k_only_fail_share": 0.2580545,
+      "menu": [
+        {
+          "label": "D1",
+          "cost": 180,
+          "T_min": 148,
+          "T_max": 150,
+          "chromosome": [
+            0,
+            0,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D2",
+          "cost": 185,
+          "T_min": 151,
+          "T_max": 152,
+          "chromosome": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D3",
+          "cost": 189,
+          "T_min": 153,
+          "T_max": 160,
+          "chromosome": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D4",
+          "cost": 194,
+          "T_min": 161,
+          "T_max": 162,
+          "chromosome": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D5",
+          "cost": 198,
+          "T_min": 163,
+          "T_max": 170,
+          "chromosome": [
+            0,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D6",
+          "cost": 203,
+          "T_min": 171,
+          "T_max": 176,
+          "chromosome": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D7",
+          "cost": 212,
+          "T_min": 177,
+          "T_max": 182,
+          "chromosome": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D8",
+          "cost": 216,
+          "T_min": 183,
+          "T_max": 190,
+          "chromosome": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D9",
+          "cost": 231,
+          "T_min": 191,
+          "T_max": 200,
+          "chromosome": [
+            1,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "D10",
+          "cost": 248,
+          "T_min": 201,
+          "T_max": 220,
+          "chromosome": [
+            0,
+            0,
+            2,
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
